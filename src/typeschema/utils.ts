@@ -393,6 +393,10 @@ export type TypeSchemaIndex = {
      *  writers name and import its specialization; constraint lookups read the copy via `resolveType`. */
     specializationOf: (id: Identifier) => Identifier;
     resolveByUrl: (pkgName: PkgName, url: CanonicalUrl) => TypeSchema | undefined;
+    /** Resolve a tree-shake root exactly. `pkgKey` is `"name"` or `"name#version"`.
+     *  Unlike `resolveByUrl` there is no cross-package fallback: a root that the named
+     *  package neither owns nor reaches through its dependencies is an error. */
+    resolveRoot: (pkgKey: string, url: CanonicalUrl) => TypeSchema;
     tryHierarchy: (schema: TypeSchema) => TypeSchema[] | undefined;
     hierarchy: (schema: TypeSchema) => TypeSchema[];
     findLastSpecialization: (schema: TypeSchema) => TypeSchema;
@@ -546,26 +550,40 @@ export const mkTypeSchemaIndex = (
     populateTypeFamily(schemas);
     populateEffectiveReferences(schemas, resolveType);
     populateGeneric(schemas, resolveType);
-    const resolveByUrl = (pkgName: PkgName, url: CanonicalUrl): TypeSchema | undefined => {
-        if (register) {
-            const resolutionTree = register.resolutionTree();
-            const resolution = resolutionTree[pkgName]?.[url]?.[0];
-            if (resolution) {
-                return index[url]?.[resolution.pkg.name];
-            }
-        }
-        if (index[url]?.[pkgName]) return index[url]?.[pkgName];
-        logger?.dryWarn(`Type '${url}' not found in '${pkgName}'`);
+    /** Strict lookup: the package itself, then its dependency closure (nearest first). */
+    const resolveInClosure = (pkgName: PkgName, url: CanonicalUrl): TypeSchema | undefined => {
+        const resolution = register?.resolutionTree()[pkgName]?.[url]?.[0];
+        if (resolution) return index[url]?.[resolution.pkg.name];
+        return index[url]?.[pkgName];
+    };
 
-        // Fallback: search across all packages when type exists elsewhere
-        if (index[url]) {
-            const anyPkg = Object.keys(index[url])[0];
-            if (anyPkg) {
-                logger?.dryWarn(`Type '${url}' fallback to package ${anyPkg}`);
-                return index[url]?.[anyPkg];
-            }
-        }
-        return undefined;
+    /** Lenient escape hatch for writer lookups whose package metadata misses a dependency
+     *  edge (e.g. R5 core profiles using extensions from hl7.fhir.uv.extensions.r5):
+     *  takes whichever loaded package provides the canonical first. */
+    const anyPackageFallback = (pkgName: PkgName, url: CanonicalUrl): TypeSchema | undefined => {
+        logger?.dryWarn(`Type '${url}' not found in '${pkgName}'`);
+        const anyPkg = Object.keys(index[url] ?? {})[0];
+        if (!anyPkg) return undefined;
+        logger?.dryWarn(`Type '${url}' fallback to package ${anyPkg}`);
+        return index[url]?.[anyPkg];
+    };
+
+    const resolveByUrl = (pkgName: PkgName, url: CanonicalUrl): TypeSchema | undefined =>
+        resolveInClosure(pkgName, url) ?? anyPackageFallback(pkgName, url);
+
+    const resolveRoot = (pkgKey: string, url: CanonicalUrl): TypeSchema => {
+        const name = (pkgKey.split("#")[0] ?? pkgKey) as PkgName;
+        // A version in the key is an assertion, not a selector: the index holds one version per name.
+        const versionMatches = !pkgKey.includes("#") || !register || register.resolver[pkgKey] !== undefined;
+        const schema = versionMatches ? resolveInClosure(name, url) : undefined;
+        if (schema) return schema;
+        const owners = Object.keys(index[url] ?? {});
+        throw new Error(
+            `Tree-shake root '${url}' does not resolve in package '${pkgKey}'. ` +
+                (owners.length > 0
+                    ? `It is provided by: ${owners.join(", ")}. Package keys are names, optionally 'name#version'.`
+                    : "No loaded package provides this canonical URL."),
+        );
     };
 
     const tryHierarchy = (schema: TypeSchema): TypeSchema[] | undefined => {
@@ -944,6 +962,7 @@ export const mkTypeSchemaIndex = (
             return isProfileNestedTypeSchema(schema) ? schema.specialization : id;
         },
         resolveByUrl,
+        resolveRoot,
         tryHierarchy,
         hierarchy,
         findLastSpecialization,
