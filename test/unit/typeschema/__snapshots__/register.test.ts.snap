@@ -3,6 +3,6 @@
 exports[`package-agnostic canonical resolution resolves a canonical held only by a later package 1`] = `
 {
   "http://example.org/nothing-here": null,
-  "http://hl7.org/fhir/StructureDefinition/Base": null,
+  "http://hl7.org/fhir/StructureDefinition/Base": "http://hl7.org/fhir/StructureDefinition/Base",
 }
 `;
