@@ -296,7 +296,7 @@ The [`Register`](src/typeschema/register.ts) component wraps Canonical Manager s
 
 - **Multi-package indexing** for fast canonical URL lookups across package boundaries
 - **Package-aware resolution** with automatic dependency tree traversal
-- **FHIR-to-TypeSchema conversion** using the `@atomic-ehr/fhirschema` translator
+- **FHIR-to-TypeSchema conversion** using the in-tree FHIRSchema translator (`src/fhirschema`)
 - **Element snapshot generation** that merges inherited properties from base resources
 
 #### Load Local StructureDefinitions & TGZ Archives

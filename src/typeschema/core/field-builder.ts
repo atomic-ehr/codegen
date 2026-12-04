@@ -4,7 +4,7 @@
  * Functions for transforming FHIRSchema elements into TypeSchema fields
  */
 
-import type { FHIRCoding, FHIRSchemaDiscriminator, FHIRSchemaElement } from "@atomic-ehr/fhirschema";
+import type { FHIRCoding, FHIRSchemaDiscriminator, FHIRSchemaElement } from "@root/fhirschema";
 import { isVirtualFhirBaseCanonical, type Register } from "@root/typeschema/register";
 import type { CodegenLog } from "@root/utils/log";
 import { isProfileIdentifier, packageMetaToFhir } from "@typeschema/types";

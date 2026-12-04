@@ -4,8 +4,8 @@
  */
 
 import { createHash } from "node:crypto";
-import type * as FS from "@atomic-ehr/fhirschema";
 import type { StructureDefinition, ValueSet, ValueSetCompose } from "@root/fhir-types/hl7-fhir-r4-core";
+import type * as FS from "@root/fhirschema";
 
 export type Name = string & { readonly __brand: unique symbol };
 export type CanonicalUrl = string & { readonly __brand: unique symbol };

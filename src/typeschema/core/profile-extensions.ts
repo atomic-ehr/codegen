@@ -5,7 +5,7 @@
  * Handles both legacy sub-extension format (extension:name) and modern slicing format.
  */
 
-import type { FHIRSchemaElement } from "@atomic-ehr/fhirschema";
+import type { FHIRSchemaElement } from "@root/fhirschema";
 import type { Register } from "@root/typeschema/register";
 import type { CodegenLog } from "@root/utils/log";
 import {

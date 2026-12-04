@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import type { FHIRSchema } from "@atomic-ehr/fhirschema";
+import type { FHIRSchema } from "@root/fhirschema";
 import { type CanonicalUrl, enrichFHIRSchema, type Name } from "@root/typeschema/types";
 import {
     mergeFsElementProps,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import type { FHIRSchemaElement } from "@atomic-ehr/fhirschema";
 import { APIBuilder } from "@root/api/builder";
+import type { FHIRSchemaElement } from "@root/fhirschema";
 import { mkField } from "@root/typeschema/core/field-builder";
 import type { RegularField } from "@root/typeschema/types";
 import { mkErrorLogger, mkR4Register, type PFS, registerFs } from "@typeschema-test/utils";

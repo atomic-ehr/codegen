@@ -1,6 +1,6 @@
-import type { FHIRSchema } from "@atomic-ehr/fhirschema";
 import type { GenerationReport } from "@root/api/builder";
 import type { ValueSet } from "@root/fhir-types/hl7-fhir-r4-core";
+import type { FHIRSchema } from "@root/fhirschema";
 import { generateTypeSchemas } from "@root/typeschema";
 import { mkTypeSchemaIndex } from "@root/typeschema/utils";
 import type { CodegenLog } from "@root/utils/log";
