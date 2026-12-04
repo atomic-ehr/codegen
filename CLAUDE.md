@@ -173,7 +173,7 @@ Reference example: `examples/typescript-custom-packages/profile-complex-extensio
 
 ### Key Dependencies
 - `@atomic-ehr/fhir-canonical-manager`: FHIR package management
-- `@atomic-ehr/fhirschema`: FHIR schema definitions
+- `src/fhirschema/`: in-tree StructureDefinition → FHIRSchema translator (vendored from `@atomic-ehr/fhirschema` 0.0.14)
 - `yargs`: CLI argument parsing
 - `ajv`: JSON schema validation
 

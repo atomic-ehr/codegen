@@ -5,7 +5,7 @@
  */
 
 import assert from "node:assert";
-import type { FHIRSchemaElement } from "@atomic-ehr/fhirschema";
+import type { FHIRSchemaElement } from "@root/fhirschema";
 import type { CodegenLog } from "@root/utils/log";
 import { isVirtualFhirBaseCanonical, type Register } from "@typeschema/register";
 import {

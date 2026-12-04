@@ -4,7 +4,7 @@
  * Functions for creating TypeSchema identifiers from FHIRSchema entities
  */
 
-import type { FHIRSchemaElement } from "@atomic-ehr/fhirschema";
+import type { FHIRSchemaElement } from "@root/fhirschema";
 import type {
     BindingIdentifier,
     CanonicalUrl,

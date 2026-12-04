@@ -5,7 +5,7 @@
  * code. Each error names the defect and the `canonicalManager.patches` fix for it.
  */
 
-import type { FHIRSchemaElement } from "@atomic-ehr/fhirschema";
+import type { FHIRSchemaElement } from "@root/fhirschema";
 import { type Register, resolveFsElementGenealogy } from "@root/typeschema/register";
 import { packageMetaToFhir } from "@typeschema/types";
 import type { Name, RichFHIRSchema } from "../types";

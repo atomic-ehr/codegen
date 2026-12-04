@@ -1,11 +1,4 @@
 import { CanonicalManager } from "@atomic-ehr/fhir-canonical-manager";
-import * as fhirschema from "@atomic-ehr/fhirschema";
-import {
-    type FHIRSchema,
-    type FHIRSchemaElement,
-    isStructureDefinition,
-    type StructureDefinition,
-} from "@atomic-ehr/fhirschema";
 import {
     type CodeSystem,
     type CodeSystemConcept,
@@ -13,6 +6,13 @@ import {
     isValueSet,
     type ValueSet,
 } from "@root/fhir-types/hl7-fhir-r4-core";
+import * as fhirschema from "@root/fhirschema";
+import {
+    type FHIRSchema,
+    type FHIRSchemaElement,
+    isStructureDefinition,
+    type StructureDefinition,
+} from "@root/fhirschema";
 import type { CodegenLog } from "@root/utils/log";
 import type {
     CanonicalUrl,

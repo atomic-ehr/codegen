@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import type { FHIRSchemaElement } from "@atomic-ehr/fhirschema";
+import type { FHIRSchemaElement } from "@root/fhirschema";
 import type { Register } from "@root/typeschema/register";
 import { mkField, mkNestedField } from "@typeschema/core/field-builder";
 import type { ChoiceFieldDeclaration, Name, PackageMeta, RegularField } from "@typeschema/types";

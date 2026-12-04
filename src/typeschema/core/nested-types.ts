@@ -4,7 +4,7 @@
  * Functions for extracting and transforming nested types from FHIRSchema
  */
 
-import type { FHIRSchema, FHIRSchemaElement } from "@atomic-ehr/fhirschema";
+import type { FHIRSchema, FHIRSchemaElement } from "@root/fhirschema";
 import {
     isVirtualFhirBaseCanonical,
     mergeFsElementProps,
