@@ -190,3 +190,20 @@ describe("cyclic package dependencies", () => {
         expect(reg.resolver["b#1.0.0"]).toBeDefined();
     });
 });
+
+describe("package-agnostic canonical resolution", async () => {
+    // R5 publishes StructureDefinition-Base; R4 does not and is registered first.
+    const reg = await registerFromPackageMetas(
+        [
+            { name: "hl7.fhir.r4.core", version: "4.0.1" },
+            { name: "hl7.fhir.r5.core", version: "5.0.0" },
+        ],
+        {},
+    );
+
+    it("resolves a canonical held only by a later package", () => {
+        const urls = ["http://hl7.org/fhir/StructureDefinition/Base", "http://example.org/nothing-here"];
+        const resolved = Object.fromEntries(urls.map((url) => [url, reg.resolveAny(url as CanonicalUrl)?.url ?? null]));
+        expect(resolved).toMatchSnapshot();
+    });
+});
