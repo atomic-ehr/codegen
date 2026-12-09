@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { ensureDependency, inPackage } from "@atomic-ehr/fhir-canonical-manager/patch";
 import { APIBuilder } from "@root/api/builder";
 import type { TreeShakeConf } from "@root/typeschema/ir/types";
 import { mkSilentLogger } from "@typeschema-test/utils";
@@ -49,4 +50,44 @@ describe("Multiple core releases in one build", async () => {
         for (const key of keys) outcomes[key] = await rootOutcome(key);
         expect(outcomes).toMatchSnapshot();
     }, 120_000);
+});
+
+describe("Terminology per release in one build", async () => {
+    // R5 and R6 moved the HL7 terminology CodeSystems out to hl7.terminology without declaring a
+    // dependency on it; the patch adds that edge, which also installs the package. R4 keeps its own
+    // bundled copy, which lacks "C" (common law).
+    const result = await new APIBuilder({
+        logger: mkSilentLogger(),
+        canonicalManager: {
+            patches: {
+                packageJson: [
+                    inPackage("hl7.fhir.r5.core", [ensureDependency({ "hl7.terminology": "6.0.2" })]),
+                    inPackage("hl7.fhir.r6.core", [ensureDependency({ "hl7.terminology": "6.0.2" })]),
+                ],
+            },
+        },
+    })
+        .fromPackage("hl7.fhir.r4.core", "4.0.1")
+        .fromPackage("hl7.fhir.r5.core", "5.0.0")
+        .fromPackage("hl7.fhir.r6.core", "6.0.0-ballot2")
+        .typeSchema({ treeShake: Object.fromEntries(RELEASE_KEYS.map((key) => [key, { [PATIENT]: {} }])) })
+        .typescript({ inMemoryOnly: true, withDebugComment: false, generateProfile: false })
+        .throwException()
+        .generate();
+
+    it("the maritalStatus binding, by release", () => {
+        const lines = Object.fromEntries(
+            Object.entries(result.filesGenerated.typescript ?? {})
+                .filter(([path]) => path.endsWith("/Patient.ts"))
+                .sort(([a], [b]) => a.localeCompare(b))
+                .map(([path, src]) => [
+                    path,
+                    src
+                        .split("\n")
+                        .find((l) => l.includes("maritalStatus"))
+                        ?.trim(),
+                ]),
+        );
+        expect(lines).toMatchSnapshot();
+    });
 });
