@@ -48,6 +48,11 @@ export const packageMeta = (schema: TypeSchema): PackageMeta => {
     };
 };
 export const packageMetaToFhir = (packageMeta: PackageMeta) => `${packageMeta.name}#${packageMeta.version}`;
+/** Parse a `"name"` or `"name#version"` key; a missing version means any loaded version. */
+export const fhirToPackageMeta = (key: string): { name: PkgName; version?: PkgVersion } => {
+    const [name, version] = key.split("#");
+    return { name: name ?? key, version: version || undefined };
+};
 export const packageMetaToNpm = (packageMeta: PackageMeta) => `${packageMeta.name}@${packageMeta.version}`;
 
 export const hashSchema = (schema: TypeSchema): string => {
