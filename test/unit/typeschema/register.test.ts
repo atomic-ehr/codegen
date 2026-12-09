@@ -1,6 +1,8 @@
 import { describe, expect, it } from "bun:test";
+import { CanonicalManager } from "@atomic-ehr/fhir-canonical-manager";
+import { ensureDependency, inPackage } from "@atomic-ehr/fhir-canonical-manager/patch";
 import type { FHIRSchema } from "@atomic-ehr/fhirschema";
-import { type CanonicalUrl, enrichFHIRSchema, type Name } from "@root/typeschema/types";
+import { type CanonicalUrl, enrichFHIRSchema, type Name, type PkgName } from "@root/typeschema/types";
 import {
     mergeFsElementProps,
     registerFromManager,
@@ -205,5 +207,29 @@ describe("package-agnostic canonical resolution", async () => {
         const urls = ["http://hl7.org/fhir/StructureDefinition/Base", "http://example.org/nothing-here"];
         const resolved = Object.fromEntries(urls.map((url) => [url, reg.resolveAny(url as CanonicalUrl)?.url ?? null]));
         expect(resolved).toMatchSnapshot();
+    });
+});
+
+describe("resolution depth", async () => {
+    // R5 ships no HL7 terminology CodeSystems; the patch makes it depend on hl7.terminology@5.1.0,
+    // which itself depends on hl7.fhir.r4.core. So R5 reaches v3-MaritalStatus through
+    // R5 -> THO (depth 1) and R5 -> THO -> R4 (depth 2). R4 is also a focused package of its own.
+    const pkgs = [
+        { name: "hl7.fhir.r4.core", version: "4.0.1" },
+        { name: "hl7.fhir.r5.core", version: "5.0.0" },
+        { name: "hl7.terminology", version: "5.1.0" },
+    ];
+    const manager = CanonicalManager({
+        packages: pkgs.map((p) => `${p.name}@${p.version}`),
+        workingDir: ".codegen-cache/canonical-manager-cache",
+        patches: { packageJson: [inPackage("hl7.fhir.r5.core", [ensureDependency({ "hl7.terminology": "5.1.0" })])] },
+    });
+    await manager.init();
+    const reg = await registerFromManager(manager, { focusedPackages: pkgs });
+
+    it("ranks a dependency by its distance from the asking package", () => {
+        const maritalStatus = "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus" as CanonicalUrl;
+        const options = reg.resolutionTree()["hl7.fhir.r5.core" as PkgName]?.[maritalStatus];
+        expect(options?.map((o) => `${o.pkg.name}@${o.pkg.version} depth ${o.deep}`)).toMatchSnapshot();
     });
 });

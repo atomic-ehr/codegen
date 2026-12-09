@@ -6,3 +6,10 @@ exports[`package-agnostic canonical resolution resolves a canonical held only by
   "http://hl7.org/fhir/StructureDefinition/Base": "http://hl7.org/fhir/StructureDefinition/Base",
 }
 `;
+
+exports[`resolution depth ranks a dependency by its distance from the asking package 1`] = `
+[
+  "hl7.terminology@5.1.0 depth 1",
+  "hl7.fhir.r4.core@4.0.1 depth 2",
+]
+`;
