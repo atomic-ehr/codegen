@@ -1,0 +1,71 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`Multiple core releases in one build every emitted module, by release 1`] = `
+[
+  "generated/types/hl7-fhir-r4-core/Address.ts",
+  "generated/types/hl7-fhir-r4-core/Age.ts",
+  "generated/types/hl7-fhir-r4-core/Annotation.ts",
+  "generated/types/hl7-fhir-r4-core/Attachment.ts",
+  "generated/types/hl7-fhir-r4-core/BackboneElement.ts",
+  "generated/types/hl7-fhir-r4-core/CodeableConcept.ts",
+  "generated/types/hl7-fhir-r4-core/Coding.ts",
+  "generated/types/hl7-fhir-r4-core/ContactDetail.ts",
+  "generated/types/hl7-fhir-r4-core/ContactPoint.ts",
+  "generated/types/hl7-fhir-r4-core/Contributor.ts",
+  "generated/types/hl7-fhir-r4-core/Count.ts",
+  "generated/types/hl7-fhir-r4-core/DataRequirement.ts",
+  "generated/types/hl7-fhir-r4-core/Distance.ts",
+  "generated/types/hl7-fhir-r4-core/DomainResource.ts",
+  "generated/types/hl7-fhir-r4-core/Dosage.ts",
+  "generated/types/hl7-fhir-r4-core/Duration.ts",
+  "generated/types/hl7-fhir-r4-core/Element.ts",
+  "generated/types/hl7-fhir-r4-core/Expression.ts",
+  "generated/types/hl7-fhir-r4-core/Extension.ts",
+  "generated/types/hl7-fhir-r4-core/HumanName.ts",
+  "generated/types/hl7-fhir-r4-core/Identifier.ts",
+  "generated/types/hl7-fhir-r4-core/Meta.ts",
+  "generated/types/hl7-fhir-r4-core/Money.ts",
+  "generated/types/hl7-fhir-r4-core/Narrative.ts",
+  "generated/types/hl7-fhir-r4-core/ParameterDefinition.ts",
+  "generated/types/hl7-fhir-r4-core/Patient.ts",
+  "generated/types/hl7-fhir-r4-core/Period.ts",
+  "generated/types/hl7-fhir-r4-core/Quantity.ts",
+  "generated/types/hl7-fhir-r4-core/Range.ts",
+  "generated/types/hl7-fhir-r4-core/Ratio.ts",
+  "generated/types/hl7-fhir-r4-core/Reference.ts",
+  "generated/types/hl7-fhir-r4-core/RelatedArtifact.ts",
+  "generated/types/hl7-fhir-r4-core/Resource.ts",
+  "generated/types/hl7-fhir-r4-core/SampledData.ts",
+  "generated/types/hl7-fhir-r4-core/Signature.ts",
+  "generated/types/hl7-fhir-r4-core/Timing.ts",
+  "generated/types/hl7-fhir-r4-core/TriggerDefinition.ts",
+  "generated/types/hl7-fhir-r4-core/UsageContext.ts",
+  "generated/types/hl7-fhir-r4-core/index.ts",
+]
+`;
+
+exports[`Multiple core releases in one build where a single tree-shake root lands, by package key 1`] = `
+{
+  "hl7.fhir.r4.core": [
+    "generated/types/hl7-fhir-r4-core/Patient.ts",
+  ],
+  "hl7.fhir.r4.core#4.0.1": [
+    "generated/types/hl7-fhir-r4-core/Patient.ts",
+  ],
+  "hl7.fhir.r4.core#9.9.9": [
+    "generated/types/hl7-fhir-r4-core/Patient.ts",
+  ],
+  "hl7.fhir.r5.core": [
+    "generated/types/hl7-fhir-r5-core/Patient.ts",
+  ],
+  "hl7.fhir.r5.core#5.0.0": [
+    "generated/types/hl7-fhir-r4-core/Patient.ts",
+  ],
+  "hl7.fhir.r6.core#6.0.0-ballot2": [
+    "generated/types/hl7-fhir-r4-core/Patient.ts",
+  ],
+  "totally.bogus.package": [
+    "generated/types/hl7-fhir-r4-core/Patient.ts",
+  ],
+}
+`;

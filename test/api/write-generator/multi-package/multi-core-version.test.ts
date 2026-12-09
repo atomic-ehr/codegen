@@ -1,0 +1,52 @@
+import { describe, expect, it } from "bun:test";
+import { APIBuilder } from "@root/api/builder";
+import type { TreeShakeConf } from "@root/typeschema/ir/types";
+import { mkSilentLogger } from "@typeschema-test/utils";
+
+const PATIENT = "http://hl7.org/fhir/StructureDefinition/Patient";
+
+const RELEASE_KEYS = ["hl7.fhir.r4.core#4.0.1", "hl7.fhir.r5.core#5.0.0", "hl7.fhir.r6.core#6.0.0-ballot2"];
+
+const generate = (treeShake: TreeShakeConf) =>
+    new APIBuilder({ logger: mkSilentLogger() })
+        .fromPackage("hl7.fhir.r4.core", "4.0.1")
+        .fromPackage("hl7.fhir.r5.core", "5.0.0")
+        .fromPackage("hl7.fhir.r6.core", "6.0.0-ballot2")
+        .typeSchema({ treeShake })
+        .typescript({ inMemoryOnly: true, withDebugComment: false, generateProfile: false })
+        .throwException()
+        .generate();
+
+/** Emitted Patient modules for a single root, or the error generation stops with. */
+const rootOutcome = async (pkgKey: string): Promise<string[] | string> => {
+    try {
+        const result = await generate({ [pkgKey]: { [PATIENT]: {} } });
+        return Object.keys(result.filesGenerated.typescript ?? {})
+            .filter((path) => path.endsWith("/Patient.ts"))
+            .sort();
+    } catch (e) {
+        return `throws: ${(e as Error).message}`;
+    }
+};
+
+describe("Multiple core releases in one build", async () => {
+    // All three releases provide the Patient canonical, so each key names its release.
+    const result = await generate(Object.fromEntries(RELEASE_KEYS.map((key) => [key, { [PATIENT]: {} }])));
+
+    it("every emitted module, by release", () => {
+        expect(Object.keys(result.filesGenerated.typescript ?? {}).sort()).toMatchSnapshot();
+    });
+
+    it("where a single tree-shake root lands, by package key", async () => {
+        const keys = [
+            "hl7.fhir.r4.core",
+            "hl7.fhir.r5.core",
+            ...RELEASE_KEYS,
+            "hl7.fhir.r4.core#9.9.9",
+            "totally.bogus.package",
+        ];
+        const outcomes: Record<string, string[] | string> = {};
+        for (const key of keys) outcomes[key] = await rootOutcome(key);
+        expect(outcomes).toMatchSnapshot();
+    }, 120_000);
+});
