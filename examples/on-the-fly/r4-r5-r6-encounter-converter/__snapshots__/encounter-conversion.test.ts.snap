@@ -1,6 +1,6 @@
 // Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
-exports[`demo: converting an Encounter from R4 to R6 R4 → R6 maps the status, wraps the class and moves renamed elements 1`] = `
+exports[`demo: migrating an Encounter across FHIR releases R4 → R5 maps the status, wraps the class and moves renamed elements 1`] = `
 {
   "actualPeriod": {
     "end": "2026-03-01T09:30:00Z",

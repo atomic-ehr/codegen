@@ -20,7 +20,7 @@ VERSION = $(shell cat package.json | grep version | sed -E 's/ *"version": "//' 
 	test \
 	prepare-aidbox-runme test-all-example-generation test-other-example-generation \
 	test-on-the-fly-example test-on-the-fly-norge-r4 test-on-the-fly-kbv-r4 test-on-the-fly-ccda \
-	test-on-the-fly-kbv-condition-diagnosis test-on-the-fly-r4-r5-r6-patient-converter \
+	test-on-the-fly-kbv-condition-diagnosis test-on-the-fly-r4-r5-r6-encounter-converter \
 	test-typescript-r4-us-core-example test-typescript-custom-packages-example \
 	test-mustache-java-r4-example \
 	test-csharp-sdk generate-python-r4-us-core-sdk \
@@ -67,7 +67,7 @@ test-all-example-generation: test-other-example-generation test-typescript-r4-us
 
 test-other-example-generation: test-on-the-fly-example
 
-test-on-the-fly-example: test-on-the-fly-norge-r4 test-on-the-fly-kbv-r4 test-on-the-fly-kbv-condition-diagnosis test-on-the-fly-ccda test-on-the-fly-r4-r5-r6-patient-converter
+test-on-the-fly-example: test-on-the-fly-norge-r4 test-on-the-fly-kbv-r4 test-on-the-fly-kbv-condition-diagnosis test-on-the-fly-ccda test-on-the-fly-r4-r5-r6-encounter-converter
 
 test-on-the-fly-norge-r4: typecheck
 	bun run examples/on-the-fly/norge-r4/generate.ts
@@ -88,10 +88,10 @@ test-on-the-fly-ccda: typecheck
 	$(TYPECHECK) --project examples/on-the-fly/ccda/tsconfig.json
 	bun test $(TEST_ARG) ./examples/on-the-fly/ccda/
 
-test-on-the-fly-r4-r5-r6-patient-converter: typecheck
-	bun run examples/on-the-fly/r4-r5-r6-patient-converter/generate.ts
-	$(TYPECHECK) --project examples/on-the-fly/r4-r5-r6-patient-converter/tsconfig.json
-	bun test $(TEST_ARG) ./examples/on-the-fly/r4-r5-r6-patient-converter/
+test-on-the-fly-r4-r5-r6-encounter-converter: typecheck
+	bun run examples/on-the-fly/r4-r5-r6-encounter-converter/generate.ts
+	$(TYPECHECK) --project examples/on-the-fly/r4-r5-r6-encounter-converter/tsconfig.json
+	bun test $(TEST_ARG) ./examples/on-the-fly/r4-r5-r6-encounter-converter/
 
 test-typescript-r4-us-core-example: typecheck
 	bun run examples/typescript-r4-us-core/generate.ts

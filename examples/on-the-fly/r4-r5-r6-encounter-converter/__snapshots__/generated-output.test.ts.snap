@@ -28,7 +28,6 @@ exports[`generated output every emitted module, by release 1`] = `
   "hl7-fhir-r4-core/Money.ts",
   "hl7-fhir-r4-core/Narrative.ts",
   "hl7-fhir-r4-core/ParameterDefinition.ts",
-  "hl7-fhir-r4-core/Patient.ts",
   "hl7-fhir-r4-core/Period.ts",
   "hl7-fhir-r4-core/Quantity.ts",
   "hl7-fhir-r4-core/Range.ts",
@@ -63,6 +62,7 @@ exports[`generated output every emitted module, by release 1`] = `
   "hl7-fhir-r5-core/Dosage.ts",
   "hl7-fhir-r5-core/Duration.ts",
   "hl7-fhir-r5-core/Element.ts",
+  "hl7-fhir-r5-core/Encounter.ts",
   "hl7-fhir-r5-core/Expression.ts",
   "hl7-fhir-r5-core/ExtendedContactDetail.ts",
   "hl7-fhir-r5-core/Extension.ts",
@@ -72,7 +72,6 @@ exports[`generated output every emitted module, by release 1`] = `
   "hl7-fhir-r5-core/Money.ts",
   "hl7-fhir-r5-core/Narrative.ts",
   "hl7-fhir-r5-core/ParameterDefinition.ts",
-  "hl7-fhir-r5-core/Patient.ts",
   "hl7-fhir-r5-core/Period.ts",
   "hl7-fhir-r5-core/Quantity.ts",
   "hl7-fhir-r5-core/Range.ts",
@@ -86,6 +85,7 @@ exports[`generated output every emitted module, by release 1`] = `
   "hl7-fhir-r5-core/Timing.ts",
   "hl7-fhir-r5-core/TriggerDefinition.ts",
   "hl7-fhir-r5-core/UsageContext.ts",
+  "hl7-fhir-r5-core/VirtualServiceDetail.ts",
   "hl7-fhir-r5-core/index.ts",
   "hl7-fhir-r6-core/Address.ts",
   "hl7-fhir-r6-core/Age.ts",
@@ -118,7 +118,6 @@ exports[`generated output every emitted module, by release 1`] = `
   "hl7-fhir-r6-core/Money.ts",
   "hl7-fhir-r6-core/Narrative.ts",
   "hl7-fhir-r6-core/ParameterDefinition.ts",
-  "hl7-fhir-r6-core/Patient.ts",
   "hl7-fhir-r6-core/Period.ts",
   "hl7-fhir-r6-core/Quantity.ts",
   "hl7-fhir-r6-core/Range.ts",
@@ -137,10 +136,18 @@ exports[`generated output every emitted module, by release 1`] = `
 ]
 `;
 
-exports[`generated output the maritalStatus binding, by release 1`] = `
+exports[`generated output the status binding, by release 1`] = `
 {
-  "hl7-fhir-r4-core": "maritalStatus?: CodeableConcept<("A" | "D" | "I" | "L" | "M" | "P" | "S" | "T" | "U" | "W" | "UNK" | string)>;",
-  "hl7-fhir-r5-core": "maritalStatus?: CodeableConcept<("A" | "D" | "I" | "L" | "M" | "C" | "P" | "T" | "U" | "S" | "W" | "UNK" | string)>;",
-  "hl7-fhir-r6-core": "maritalStatus?: CodeableConcept<("A" | "D" | "I" | "L" | "M" | "C" | "P" | "T" | "U" | "S" | "W" | "UNK" | string)>;",
+  "hl7-fhir-r4-core": "status: ("planned" | "arrived" | "triaged" | "in-progress" | "onleave" | "finished" | "cancelled" | "entered-in-error" | "unknown");",
+  "hl7-fhir-r5-core": "status: ("planned" | "in-progress" | "on-hold" | "discharged" | "completed" | "cancelled" | "discontinued" | "entered-in-error" | "unknown");",
+  "hl7-fhir-r6-core": "status: ("planned" | "in-progress" | "on-hold" | "discharged" | "completed" | "cancelled" | "discontinued" | "entered-in-error" | "unknown");",
+}
+`;
+
+exports[`generated output the class binding, by release 1`] = `
+{
+  "hl7-fhir-r4-core": ""class": Coding;",
+  "hl7-fhir-r5-core": ""class"?: CodeableConcept<("IMP" | "AMB" | "OBSENC" | "EMER" | "VR" | "HH" | string)>[];",
+  "hl7-fhir-r6-core": ""class"?: CodeableConcept<("IMP" | "AMB" | "OBSENC" | "EMER" | "VR" | "HH" | string)>[];",
 }
 `;
