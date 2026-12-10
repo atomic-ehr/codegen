@@ -3,7 +3,7 @@
 Generates the `Patient` type tree for three FHIR releases side by side and converts a resource up the chain: R4 → R5 → R6.
 
 ```bash
-make test-r4-r5-r6-patient-converter-example
+make test-on-the-fly-r4-r5-r6-patient-converter
 ```
 
 ## Layout

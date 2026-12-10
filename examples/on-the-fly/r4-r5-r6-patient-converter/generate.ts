@@ -1,5 +1,5 @@
 import { ensureDependency, inPackage } from "@atomic-ehr/fhir-canonical-manager/patch";
-import { APIBuilder, mkCodegenLogger, prettyReport } from "../../src/api";
+import { APIBuilder, mkCodegenLogger, prettyReport } from "../../../src/api";
 
 const logger = mkCodegenLogger({
     suppressTags: ["#fieldTypeNotFound", "#largeValueSet", "#skipCanonical", "#duplicateSchema"],
@@ -32,7 +32,7 @@ const report = await new APIBuilder({
             "hl7.fhir.r6.core#6.0.0-ballot2": { "http://hl7.org/fhir/StructureDefinition/Patient": {} },
         },
     })
-    .outputTo("./examples/r4-r5-r6-patient-converter/fhir-types")
+    .outputTo("./examples/on-the-fly/r4-r5-r6-patient-converter/fhir-types")
     .cleanOutput(true)
     .generate();
 
