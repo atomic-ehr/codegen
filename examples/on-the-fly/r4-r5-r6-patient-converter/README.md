@@ -1,6 +1,6 @@
-# R4 → R5 → R6 Patient converter
+# R4 → R5 → R6 Patient and Encounter converter
 
-Generates the `Patient` type tree for three FHIR releases side by side and converts a resource up the chain: R4 → R5 → R6.
+Generates the `Patient` type tree for three FHIR releases side by side and converts a resource up the chain: R4 → R5 → R6. `Encounter`, which R5 reshaped, is converted straight from R4 to R6.
 
 ```bash
 make test-on-the-fly-r4-r5-r6-patient-converter
@@ -8,7 +8,7 @@ make test-on-the-fly-r4-r5-r6-patient-converter
 
 ## Layout
 
-`generate.ts` is a **single** `APIBuilder` that loads all three releases and tree-shakes `Patient` out of each:
+`generate.ts` is a **single** `APIBuilder` that loads all three releases and tree-shakes `Patient` out of each (and `Encounter` out of R4 and R6):
 
 | Package                          | Output                        |
 | -------------------------------- | ----------------------------- |
@@ -112,6 +112,28 @@ Without it, R5 and R6 silently inherit R4's marital-status codes. With it, each 
 The patch covers the first point too: the loader installs and indexes a dependency that a patch adds, so no separate `.fromPackage("hl7.terminology", "6.0.2")` is needed.
 
 Both releases share one terminology version because two versions of a package cannot be loaded together — the schema index is keyed by package name. `6.0.2` is what R6 ballot2 references; R5 references `5.1.0`, but the marital-status codes are identical across `5.1.0`/`6.0.1`/`6.0.2`, so the newer one covers both. The 6.x line is preferable anyway: THO `5.1.0` declares a dependency on `hl7.fhir.r4.core`, which would drag R4 core into R5's and R6's closures for no benefit.
+
+## Encounter: R4 → R6
+
+`Patient` barely changed; `Encounter` is where the releases really differ. R5 reshaped it and R6 kept that shape, so `encounterR4ToR6` in `converter.ts` goes straight from R4 to R6 — the direction of [One FHIR Store, Two Versions: Serving R4 and R6 with FML](https://www.health-samurai.io/articles/fhir-r4-r6-one-store-fml), which uses the same resource as its main example.
+
+| R4 | R6 |
+| --- | --- |
+| `status`: `arrived`, `triaged`, `onleave`, `finished`, … | `status`: `in-progress`, `on-hold`, `completed`, …; patient-level states in `subjectStatus` |
+| `class`: one `Coding` | `class`: `CodeableConcept[]` |
+| `period` | `actualPeriod` |
+| `hospitalization` | `admission`; its `dietPreference`, `specialArrangement`, `specialCourtesy` move to the Encounter |
+| `participant.individual` | `participant.actor` |
+| `reasonCode` + `reasonReference` | `reason[].value` (`CodeableReference[]`) |
+| `serviceType`, `diagnosis.condition` | `CodeableReference[]` |
+| `location.physicalType` | `location.form` |
+| `statusHistory`, `classHistory`, `diagnosis.rank` | no element — R5 moved the histories to the `EncounterHistory` resource; the converter drops them |
+
+The status map follows HL7's R4 → R5 ConceptMap and is typed `Record<EncounterR4["status"], EncounterR6["status"]>`, so it is exhaustive: a missing R4 code, or an R6 code that does not exist, fails to compile. `arrived` and `triaged` both become `in-progress`; what they said about the patient goes to `subjectStatus`.
+
+Unlike `Patient`, most of these changes are caught by the generated types: `encounter-conversion.test.ts` puts `@ts-expect-error` on each R4-shaped value the R6 type rejects — dropped status codes, a single `class`, the renamed elements, `reasonCode` — with the fix on the next line.
+
+The reverse direction is lossy (several classes into one `Coding`, `discharged`/`discontinued` with no R4 code); the article covers how to keep the leftovers in cross-version extensions. This example converts forward only.
 
 ## What the tests show
 

@@ -27,9 +27,15 @@ const report = await new APIBuilder({
     .typeSchema({
         // All three releases provide this canonical, so each key names its release.
         treeShake: {
-            "hl7.fhir.r4.core#4.0.1": { "http://hl7.org/fhir/StructureDefinition/Patient": {} },
+            "hl7.fhir.r4.core#4.0.1": {
+                "http://hl7.org/fhir/StructureDefinition/Patient": {},
+                "http://hl7.org/fhir/StructureDefinition/Encounter": {},
+            },
             "hl7.fhir.r5.core#5.0.0": { "http://hl7.org/fhir/StructureDefinition/Patient": {} },
-            "hl7.fhir.r6.core#6.0.0-ballot2": { "http://hl7.org/fhir/StructureDefinition/Patient": {} },
+            "hl7.fhir.r6.core#6.0.0-ballot2": {
+                "http://hl7.org/fhir/StructureDefinition/Patient": {},
+                "http://hl7.org/fhir/StructureDefinition/Encounter": {},
+            },
         },
     })
     .outputTo("./examples/on-the-fly/r4-r5-r6-patient-converter/fhir-types")

@@ -19,6 +19,7 @@ exports[`generated output every emitted module, by release 1`] = `
   "hl7-fhir-r4-core/Dosage.ts",
   "hl7-fhir-r4-core/Duration.ts",
   "hl7-fhir-r4-core/Element.ts",
+  "hl7-fhir-r4-core/Encounter.ts",
   "hl7-fhir-r4-core/Expression.ts",
   "hl7-fhir-r4-core/Extension.ts",
   "hl7-fhir-r4-core/HumanName.ts",
@@ -107,6 +108,7 @@ exports[`generated output every emitted module, by release 1`] = `
   "hl7-fhir-r6-core/Dosage.ts",
   "hl7-fhir-r6-core/Duration.ts",
   "hl7-fhir-r6-core/Element.ts",
+  "hl7-fhir-r6-core/Encounter.ts",
   "hl7-fhir-r6-core/Expression.ts",
   "hl7-fhir-r6-core/ExtendedContactDetail.ts",
   "hl7-fhir-r6-core/Extension.ts",
@@ -130,6 +132,7 @@ exports[`generated output every emitted module, by release 1`] = `
   "hl7-fhir-r6-core/Timing.ts",
   "hl7-fhir-r6-core/TriggerDefinition.ts",
   "hl7-fhir-r6-core/UsageContext.ts",
+  "hl7-fhir-r6-core/VirtualServiceDetail.ts",
   "hl7-fhir-r6-core/index.ts",
 ]
 `;
