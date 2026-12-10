@@ -195,18 +195,24 @@ describe("cyclic package dependencies", () => {
 
 describe("package-agnostic canonical resolution", async () => {
     // R5 publishes StructureDefinition-Base; R4 does not and is registered first.
-    const reg = await registerFromPackageMetas(
-        [
-            { name: "hl7.fhir.r4.core", version: "4.0.1" },
-            { name: "hl7.fhir.r5.core", version: "5.0.0" },
-        ],
-        {},
-    );
+    const r4 = { name: "hl7.fhir.r4.core", version: "4.0.1" };
+    const reg = await registerFromPackageMetas([r4, { name: "hl7.fhir.r5.core", version: "5.0.0" }], {});
 
     it("resolves a canonical held only by a later package", () => {
         const urls = ["http://hl7.org/fhir/StructureDefinition/Base", "http://example.org/nothing-here"];
-        const resolved = Object.fromEntries(urls.map((url) => [url, reg.resolveAny(url as CanonicalUrl)?.url ?? null]));
+        const resolved = Object.fromEntries(
+            urls.map((url) => [url, reg.resolveAny(r4, url as CanonicalUrl)?.url ?? null]),
+        );
         expect(resolved).toMatchSnapshot();
+    });
+
+    // R4 bundles its own copy of the THO CodeSystems; asking as R4 must yield that copy.
+    it("prefers the asking package's own closure", () => {
+        const maritalStatus = reg.resolveAny(
+            r4,
+            "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus" as CanonicalUrl,
+        );
+        expect(maritalStatus?.concept?.some((c: { code?: string }) => c.code === "P")).toBe(true);
     });
 });
 

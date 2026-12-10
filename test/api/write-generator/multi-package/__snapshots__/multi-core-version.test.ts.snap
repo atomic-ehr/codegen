@@ -155,3 +155,11 @@ exports[`Multiple core releases in one build where a single tree-shake root land
   "totally.bogus.package": "throws: Tree-shake root 'http://hl7.org/fhir/StructureDefinition/Patient' does not resolve in package 'totally.bogus.package'. It is provided by: hl7.fhir.r4.core, hl7.fhir.r5.core, hl7.fhir.r6.core. Package keys are names, optionally 'name#version'.",
 }
 `;
+
+exports[`Terminology per release in one build the maritalStatus binding, by release 1`] = `
+{
+  "generated/types/hl7-fhir-r4-core/Patient.ts": "maritalStatus?: CodeableConcept<("A" | "D" | "I" | "L" | "M" | "P" | "S" | "T" | "U" | "W" | "UNK" | string)>;",
+  "generated/types/hl7-fhir-r5-core/Patient.ts": "maritalStatus?: CodeableConcept<("A" | "D" | "I" | "L" | "M" | "C" | "P" | "T" | "U" | "S" | "W" | "UNK" | string)>;",
+  "generated/types/hl7-fhir-r6-core/Patient.ts": "maritalStatus?: CodeableConcept<("A" | "D" | "I" | "L" | "M" | "C" | "P" | "T" | "U" | "S" | "W" | "UNK" | string)>;",
+}
+`;
