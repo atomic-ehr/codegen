@@ -66,6 +66,12 @@ These examples pull packages from the FHIR registry and generate types on-the-fl
   - `generate.ts` - Builds a `CanonicalManager` with `preprocessPackage` fixes and `promoteLogical` for CDA resources
   - `demo-cda.test.ts` / `demo-ccda.test.ts` - CDA ↔ FHIR R4 mapping demos
 
+- **[on-the-fly/r4-r5-r6-encounter-converter/](on-the-fly/r4-r5-r6-encounter-converter/)** - One `Encounter` tree per FHIR release (R4 / R5 / R6) from a single builder, converted R4 → R5 → R6 with the releases imported as `R4.`, `R5.`, `R6.`
+  - `generate.ts` - Three releases loaded together, each tree-shaken to `Encounter`, plus the terminology wiring that keeps their bindings apart
+  - `converter.ts` - `encounterR4ToR5` with an exhaustive status table, and `encounterR5ToR6`, which the compiler accepts as is
+  - `encounter-conversion.test.ts` - Converts an Encounter R4 → R5 → R6, plus `@ts-expect-error` demos of the R4 shapes R5 rejects
+  - `generated-output.test.ts` - Snapshots the emitted modules and the `status` and `class` bindings per release, since the generated tree is gitignored
+
 ## Running Examples
 
 Each example contains a `generate.ts` script that can be run with:

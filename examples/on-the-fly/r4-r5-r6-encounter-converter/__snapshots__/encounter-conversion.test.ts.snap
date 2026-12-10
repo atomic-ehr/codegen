@@ -1,0 +1,75 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`demo: migrating an Encounter across FHIR releases R4 → R5 maps the status, wraps the class and moves renamed elements 1`] = `
+{
+  "actualPeriod": {
+    "end": "2026-03-01T09:30:00Z",
+    "start": "2026-03-01T09:00:00Z",
+  },
+  "admission": {
+    "admitSource": {
+      "coding": [
+        {
+          "code": "gp",
+          "system": "http://terminology.hl7.org/CodeSystem/admit-source",
+        },
+      ],
+    },
+  },
+  "class": [
+    {
+      "coding": [
+        {
+          "code": "AMB",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        },
+      ],
+    },
+  ],
+  "diagnosis": [
+    {
+      "condition": [
+        {
+          "reference": {
+            "reference": "Condition/cond-1",
+          },
+        },
+      ],
+    },
+  ],
+  "dietPreference": [
+    {
+      "text": "Vegetarian",
+    },
+  ],
+  "id": "enc-1",
+  "participant": [
+    {
+      "actor": {
+        "reference": "Practitioner/dr-smith",
+      },
+    },
+  ],
+  "reason": [
+    {
+      "value": [
+        {
+          "concept": {
+            "text": "Follow-up",
+          },
+        },
+        {
+          "reference": {
+            "reference": "Condition/cond-1",
+          },
+        },
+      ],
+    },
+  ],
+  "resourceType": "Encounter",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/pt-1",
+  },
+}
+`;
