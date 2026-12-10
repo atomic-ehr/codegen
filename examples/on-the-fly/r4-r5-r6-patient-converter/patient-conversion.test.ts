@@ -1,27 +1,12 @@
 import { describe, expect, test } from "bun:test";
+import { patientR4ToR5, patientR5ToR6 } from "./converter";
 import type { Dosage as DosageR4 } from "./fhir-types/hl7-fhir-r4-core/Dosage";
 import type { Patient as PatientR4 } from "./fhir-types/hl7-fhir-r4-core/Patient";
 import type { SampledData as SampledDataR4 } from "./fhir-types/hl7-fhir-r4-core/SampledData";
 import type { Dosage as DosageR5 } from "./fhir-types/hl7-fhir-r5-core/Dosage";
 import type { Patient as PatientR5 } from "./fhir-types/hl7-fhir-r5-core/Patient";
 import type { SampledData as SampledDataR5 } from "./fhir-types/hl7-fhir-r5-core/SampledData";
-import type { PatientContact as PatientContactR6, Patient as PatientR6 } from "./fhir-types/hl7-fhir-r6-core/Patient";
-
-// R4 and R5 datatypes are wire-identical here, but not assignable: `Extension` inlines every
-// `value[x]`, so the two R5 datatype breaks asserted below reach every type through it.
-const carry = <T>(value: unknown): T => value as T;
-
-// R4 → R5: structurally unchanged, so a field-for-field carry.
-const patientR4ToR5 = (src: PatientR4): PatientR5 => ({
-    ...carry<PatientR5>(src),
-    resourceType: "Patient",
-});
-
-// R5 → R6: contact.relationship is superseded by contact.role.
-const patientR5ToR6 = (src: PatientR5): PatientR6 => ({
-    ...src,
-    contact: src.contact?.map(({ relationship, ...rest }): PatientContactR6 => ({ ...rest, role: relationship })),
-});
+import type { Patient as PatientR6 } from "./fhir-types/hl7-fhir-r6-core/Patient";
 
 describe("demo: migrating a Patient across FHIR releases", () => {
     const r4: PatientR4 = {
@@ -59,7 +44,7 @@ describe("demo: migrating a Patient across FHIR releases", () => {
 
 describe("generated types across releases", () => {
     test("R4 Patient is not assignable to R5 Patient", () => {
-        // @ts-expect-error R4 and R5 datatypes are distinct types, see `carry` above.
+        // @ts-expect-error R4 and R5 datatypes are distinct types, see `carry` in converter.ts.
         const r5: PatientR5 = {} as PatientR4;
         expect(r5).toBeDefined();
     });

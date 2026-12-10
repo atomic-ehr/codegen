@@ -87,7 +87,7 @@ Real, 15 files. The ones that matter here:
 
 ### Why R4 → R5 will not compile but R5 → R6 is free
 
-`Extension` inlines every `value[x]` variant, and every element carries `extension?: Extension[]`. So the `Dosage` and `SampledData` breaks above reach *every* R4 datatype through `Extension`, making all of them unassignable to their R5 twins — including the ones that are byte-identical apart from the base-class rename. That is what `carry<T>()` in the test exists for.
+`Extension` inlines every `value[x]` variant, and every element carries `extension?: Extension[]`. So the `Dosage` and `SampledData` breaks above reach *every* R4 datatype through `Extension`, making all of them unassignable to their R5 twins — including the ones that are byte-identical apart from the base-class rename. That is what `carry<T>()` in `converter.ts` exists for.
 
 R5 → R6 has no such break: `Availability.period` is an addition, and additions stay assignable.
 
@@ -117,7 +117,7 @@ Both releases share one terminology version because two versions of a package ca
 
 The generated tree is gitignored, so `generated-output.test.ts` snapshots what was emitted — every module by release, and the `maritalStatus` binding line per release. Those snapshots are the committed record that all three releases come out and that each keeps its own terminology.
 
-`patient-conversion.test.ts` holds the two converters plus assertions about what the generated types allow. `patientR5ToR6` is a spread that moves `relationship` onto `role`; `patientR4ToR5` has to go through `carry<T>()`, for the reason above.
+`converter.ts` holds the two converters; `patient-conversion.test.ts` runs them and asserts what the generated types allow. `patientR5ToR6` is a spread that moves `relationship` onto `role`; `patientR4ToR5` has to go through `carry<T>()`, for the reason above.
 
 The incompatibility is not a codegen defect and must not be "fixed" in the generator: making R4 types assignable to R5 types would let a caller pass an R4 `Dosage` where an R5 `Dosage` is required. The test pins both root causes separately with `@ts-expect-error`, so a future release that removes one break does not leave the assertion silently propped up by the other.
 

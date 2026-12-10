@@ -68,7 +68,8 @@ These examples pull packages from the FHIR registry and generate types on-the-fl
 
 - **[on-the-fly/r4-r5-r6-patient-converter/](on-the-fly/r4-r5-r6-patient-converter/)** - One `Patient` tree per FHIR release (R4 / R5 / R6) from a single builder
   - `generate.ts` - Three releases loaded together, each tree-shaken to `Patient`, plus the terminology wiring that keeps their bindings apart
-  - `patient-conversion.test.ts` - R4 → R5 → R6 converters plus `@ts-expect-error` assertions pinning the cross-release type breaks
+  - `converter.ts` - `patientR4ToR5` / `patientR5ToR6`
+  - `patient-conversion.test.ts` - Runs the converters, plus `@ts-expect-error` assertions pinning the cross-release type breaks
   - Writes up what actually differs between the three generated `Patient` types
   - `generated-output.test.ts` - Snapshots the emitted modules and the `maritalStatus` binding per release, since the generated tree is gitignored
 
