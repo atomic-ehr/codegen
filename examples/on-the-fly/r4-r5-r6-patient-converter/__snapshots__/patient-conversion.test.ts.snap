@@ -117,3 +117,41 @@ exports[`demo: migrating a Patient across FHIR releases R5 → R6 moves contact.
   "resourceType": "Patient",
 }
 `;
+
+exports[`demo: type errors a cross-release conversion has to resolve an R4 resource is not an R5 resource, even where the JSON is identical 1`] = `
+{
+  "name": [
+    {
+      "family": "Chalmers",
+    },
+  ],
+  "resourceType": "Patient",
+}
+`;
+
+exports[`demo: type errors a cross-release conversion has to resolve R5 replaced SampledData.period with interval and a required intervalUnit 1`] = `
+{
+  "dimensions": 1,
+  "interval": 10,
+  "intervalUnit": "ms",
+  "origin": {
+    "value": 0,
+  },
+}
+`;
+
+exports[`demo: type errors a cross-release conversion has to resolve R5 widened Dosage.maxDosePerPeriod from one Ratio to a list 1`] = `
+{
+  "maxDosePerPeriod": [
+    {
+      "denominator": {
+        "unit": "d",
+        "value": 1,
+      },
+      "numerator": {
+        "value": 4,
+      },
+    },
+  ],
+}
+`;

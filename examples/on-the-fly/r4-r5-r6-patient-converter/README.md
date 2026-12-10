@@ -119,7 +119,7 @@ The generated tree is gitignored, so `generated-output.test.ts` snapshots what w
 
 `converter.ts` holds the two converters; `patient-conversion.test.ts` runs them and asserts what the generated types allow. `patientR5ToR6` is a spread that moves `relationship` onto `role`; `patientR4ToR5` has to go through `carry<T>()`, for the reason above.
 
-The incompatibility is not a codegen defect and must not be "fixed" in the generator: making R4 types assignable to R5 types would let a caller pass an R4 `Dosage` where an R5 `Dosage` is required. The test pins both root causes separately with `@ts-expect-error`, so a future release that removes one break does not leave the assertion silently propped up by the other.
+The incompatibility is not a codegen defect and must not be "fixed" in the generator: making R4 types assignable to R5 types would let a caller pass an R4 `Dosage` where an R5 `Dosage` is required. The demo "type errors a cross-release conversion has to resolve" puts `@ts-expect-error` on each naive conversion, with the fix on the next line: the whole-resource R4 → R5 assignment, `SampledData.period` → `interval` plus a required `intervalUnit`, and `Dosage.maxDosePerPeriod` going from one `Ratio` to a list. It also shows the opposite case: R5 → R6 compiles as-is, so moving `contact.relationship` onto `role` is enforced only by the converter.
 
 The `@ts-expect-error` directives are real assertions: the Makefile target runs `tsc --project` over the generated code *and* the test, so a directive that stops erroring fails the build.
 
