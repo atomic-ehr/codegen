@@ -6,7 +6,7 @@
   "name": "SlicedChoiceObservation",
   "title": "Sliced Choice Observation",
   "status": "active",
-  "description": "Generic regression fixture: an Observation profile whose component slice constrains the choice element value[x] to a single type and makes it required.",
+  "description": "Generic regression fixture: an Observation profile whose component slices constrain the choice element value[x], required (codedFinding, measuredFinding) or optional (optionalFinding).",
   "fhirVersion": "4.0.1",
   "kind": "resource",
   "abstract": false,
@@ -89,6 +89,40 @@
             "code": "string"
           }
         ]
+      },
+      {
+        "id": "Observation.component:optionalFinding",
+        "path": "Observation.component",
+        "sliceName": "optionalFinding",
+        "max": "1"
+      },
+      {
+        "id": "Observation.component:optionalFinding.code",
+        "path": "Observation.component.code",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.test/CodeSystem/component-kind",
+              "code": "optional-finding"
+            }
+          ]
+        }
+      },
+      {
+        "id": "Observation.component:optionalFinding.value[x]",
+        "path": "Observation.component.value[x]",
+        "min": 0,
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "Observation.component:optionalFinding.interpretation",
+        "path": "Observation.component.interpretation",
+        "min": 1
       }
     ]
   }

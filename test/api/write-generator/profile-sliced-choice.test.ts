@@ -12,10 +12,14 @@ const CODED_FINDING_MATCH =
     '{"code":{"coding":[{"system":"http://example.test/CodeSystem/component-kind","code":"coded-finding"}]}}';
 const MEASURED_FINDING_MATCH =
     '{"code":{"coding":[{"system":"http://example.test/CodeSystem/component-kind","code":"measured-finding"}]}}';
+const OPTIONAL_FINDING_MATCH =
+    '{"code":{"coding":[{"system":"http://example.test/CodeSystem/component-kind","code":"optional-finding"}]}}';
+const OPTIONAL_FINDING = JSON.parse(OPTIONAL_FINDING_MATCH) as Record<string, unknown>;
 
 type ProfileInstance = {
     setCodedFinding: (input?: Record<string, unknown>) => unknown;
     setMeasuredFinding: (input?: Record<string, unknown>) => unknown;
+    setOptionalFinding: (input?: Record<string, unknown>) => unknown;
     toResource: () => Record<string, unknown>;
 };
 
@@ -142,5 +146,29 @@ describe("Sliced choice component validation", async () => {
         expect(() => profileClass.from(profile.toResource())).toThrow(
             "SlicedChoiceObservation.component[measuredFinding]: at least one of valueQuantity, valueString is required",
         );
+    });
+
+    // The `optionalFinding` slice narrows value[x] to CodeableConcept but keeps
+    // it 0..1: a type constraint is not a cardinality, so the slice element may
+    // omit the value while its own required fields still apply.
+    it("does not require the variant of an optional type-constrained choice", () => {
+        expect(profileFile).toContain(
+            `validateSliceFields(res, profileName, "component", ${OPTIONAL_FINDING_MATCH}, "optionalFinding", ["interpretation"])`,
+        );
+    });
+
+    it("accepts an optional type-constrained choice slice element without a value", () => {
+        const profile = withCodedFinding();
+        // A raw component: the flat setter would wrap its input into the value.
+        profile.setOptionalFinding({ ...OPTIONAL_FINDING, interpretation: [{ text: "not applicable" }] });
+
+        expect(() => profileClass.from(profile.toResource())).not.toThrow();
+    });
+
+    it("still rejects an optional choice slice element missing its own required field", () => {
+        const profile = withCodedFinding();
+        profile.setOptionalFinding({ ...OPTIONAL_FINDING });
+
+        expect(() => profileClass.from(profile.toResource())).toThrow(/optionalFinding.*interpretation is required/);
     });
 });

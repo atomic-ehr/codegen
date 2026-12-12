@@ -9,6 +9,8 @@ const CODED_FINDING_MATCH =
     '{"code":{"coding":[{"system":"http://example.test/CodeSystem/component-kind","code":"coded-finding"}]}}';
 const MEASURED_FINDING_MATCH =
     '{"code":{"coding":[{"system":"http://example.test/CodeSystem/component-kind","code":"measured-finding"}]}}';
+const OPTIONAL_FINDING_MATCH =
+    '{"code":{"coding":[{"system":"http://example.test/CodeSystem/component-kind","code":"optional-finding"}]}}';
 
 /** The two emitted lines of a `validate_slice_fields` call carrying choice
  *  groups, matched against a dedented copy of the module. */
@@ -63,5 +65,15 @@ describe("Python sliced choice component validation", async () => {
         expect(dedented).toContain(
             sliceFieldsCall(MEASURED_FINDING_MATCH, "measuredFinding", "[]", '["valueQuantity","valueString"]'),
         );
+    });
+
+    // A type constraint is not a cardinality: `optionalFinding.value[x]` is
+    // narrowed to CodeableConcept but stays 0..1, so only the slice's own
+    // required field is checked.
+    it("does not require the variant of an optional type-constrained choice", () => {
+        expect(dedented).toContain(
+            `validate_slice_fields(self._resource, profile_name, "component", ${OPTIONAL_FINDING_MATCH}, "optionalFinding", [\n"interpretation"`,
+        );
+        expect(dedented).not.toMatch(/"optionalFinding", \[[^\]]*valueCodeableConcept/);
     });
 });
