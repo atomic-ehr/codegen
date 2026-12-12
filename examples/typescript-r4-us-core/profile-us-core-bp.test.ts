@@ -23,11 +23,10 @@ describe("demo: create a US Core blood pressure observation", () => {
             subject: { reference: "Patient/pt-1" },
         });
 
-        // Not yet valid: effective[x] and component valueQuantity are required
+        // Not yet valid: effective[x] is required. component.value[x] is 0..1
+        // (vs-3 allows a dataAbsentReason instead), so no value is required yet.
         expect(profile.validate().errors).toEqual([
             "USCoreBloodPressureProfile: at least one of effectiveDateTime, effectivePeriod is required",
-            "USCoreBloodPressureProfile.component[systolic].valueQuantity is required",
-            "USCoreBloodPressureProfile.component[diastolic].valueQuantity is required",
         ]);
 
         // Fill in the remaining required fields

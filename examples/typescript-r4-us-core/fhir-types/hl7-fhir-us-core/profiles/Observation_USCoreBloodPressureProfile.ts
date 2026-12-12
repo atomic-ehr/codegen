@@ -415,9 +415,7 @@ export class USCoreBloodPressureProfile {
                 ...validateReference(res, profileName, "hasMember", ["MolecularSequence","Observation","QuestionnaireResponse"]),
                 ...validateReference(res, profileName, "derivedFrom", ["DocumentReference","ImagingStudy","Media","MolecularSequence","Observation","QuestionnaireResponse"]),
                 ...validateSliceCardinality(res, profileName, "component", {"code":{"coding":[{"system":"http://loinc.org","code":"8480-6"}]}}, "systolic", 1, 1),
-                ...validateSliceFields(res, profileName, "component", {"code":{"coding":[{"system":"http://loinc.org","code":"8480-6"}]}}, "systolic", ["valueQuantity"]),
                 ...validateSliceCardinality(res, profileName, "component", {"code":{"coding":[{"system":"http://loinc.org","code":"8462-4"}]}}, "diastolic", 1, 1),
-                ...validateSliceFields(res, profileName, "component", {"code":{"coding":[{"system":"http://loinc.org","code":"8462-4"}]}}, "diastolic", ["valueQuantity"]),
                 ...validateReference(res, profileName, "performer", ["CareTeam","Organization","Patient","Practitioner","PractitionerRole","RelatedPerson"]),
             ],
             warnings: [
