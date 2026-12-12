@@ -295,10 +295,12 @@ Detection uses `mkIsFamilyType(tsIndex)` which checks `schema.typeFamily.resourc
 
 `validate()` checks required fields inside matched slice elements via `validateSliceFields(res, profileName, field, match, sliceName, requiredFields, choiceGroups?)`. Plain required fields are checked all-of. Required choice elements (e.g. a slice that requires `value[x]`) are never emitted as plain required fields — the choice base name (`value`) is not a FHIR element and can never be present on a conformant resource. Instead they are passed as `choiceGroups: string[][]`, where each group lists the typed variants permitted for that choice element and is satisfied by any one of them.
 
-For a constrained choice slice with a single permitted variant (e.g. BP `component.value[x]` restricted to `valueQuantity`), the group has one entry and the error reads like a plain required field:
+A choice the slice only narrows by type is not required: a type constraint is not a cardinality. BP `component.value[x]` is restricted to `valueQuantity` but stays 0..1 (vs-3 allows a `dataAbsentReason` instead), so `validate()` does not demand a value.
+
+For a required choice slice (min 1) with a single permitted variant, the group has one entry and the error reads like a plain required field:
 
 ```
-"observation-bp.component[SystolicBP].valueQuantity is required"
+"Profile.component[slice].valueQuantity is required"
 ```
 
 For a slice whose choice element is narrowed to more than one type, the group lists every permitted variant and the error uses at-least-one wording:

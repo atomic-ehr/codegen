@@ -16,7 +16,9 @@ import type { TypeScript } from "./writer";
  * groups. A required choice element (e.g. `value` for a sliced `value[x]`) is
  * satisfied by any one of its permitted typed variants — the choice base name
  * itself is not a FHIR element and can never be present on a conformant
- * resource, so it must never be emitted as a plain required field.
+ * resource, so it must never be emitted as a plain required field. A choice
+ * the slice only narrows by type (`value[x] only CodeableConcept`, min 0) is not
+ * required: a type constraint is not a cardinality.
  */
 const collectSliceRequirements = (
     slice: FieldSlice,
@@ -36,12 +38,6 @@ const collectSliceRequirements = (
                 : undefined;
         if (variants && variants.length > 0) choiceGroups.push(variants);
         else requiredFields.push(rf);
-    }
-    // Constrained choice the slice does not state as required: the single
-    // permitted variant stands in for the choice element.
-    if (tsIndex && fieldType && slice.elements) {
-        const cc = tsIndex.constrainedChoice(fieldType.package, fieldType, slice.elements);
-        if (cc && !requiredNames.includes(cc.choiceBase)) requiredFields.push(cc.variant);
     }
     return { requiredFields, choiceGroups };
 };
