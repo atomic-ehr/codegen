@@ -166,22 +166,18 @@ exports[`Terminology per release in one build the maritalStatus binding, by rele
 
 exports[`Python models per release in one build where Patient is imported and rebuilt, by __init__.py 1`] = `
 {
-  "generated/__init__.py": [
-    "from fhir_types.hl7_fhir_r4_core.patient import (",
-    "from fhir_types.hl7_fhir_r5_core.patient import (",
-    "from fhir_types.hl7_fhir_r6_core.patient import (",
-    "Patient.model_rebuild()",
-    "Patient.model_rebuild()",
-    "Patient.model_rebuild()",
-  ],
+  "generated/__init__.py": [],
   "generated/hl7_fhir_r4_core/__init__.py": [
     "from fhir_types.hl7_fhir_r4_core.patient import (",
+    "Patient.model_rebuild()",
   ],
   "generated/hl7_fhir_r5_core/__init__.py": [
     "from fhir_types.hl7_fhir_r5_core.patient import (",
+    "Patient.model_rebuild()",
   ],
   "generated/hl7_fhir_r6_core/__init__.py": [
     "from fhir_types.hl7_fhir_r6_core.patient import (",
+    "Patient.model_rebuild()",
   ],
 }
 `;
