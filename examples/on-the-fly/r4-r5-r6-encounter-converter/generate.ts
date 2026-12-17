@@ -13,15 +13,15 @@ const report = await new APIBuilder({
             // declaring a dependency on it. The patch adds that edge, and the loader installs the
             // package it names. Without the edge they inherit R4's bundled copy.
             packageJson: [
-                inPackage("hl7.fhir.r5.core", [ensureDependency({ "hl7.terminology": "6.0.2" })]),
-                inPackage("hl7.fhir.r6.core", [ensureDependency({ "hl7.terminology": "6.0.2" })]),
+                inPackage("hl7.fhir.r5.core#5.0.0", [ensureDependency({ "hl7.terminology": "6.0.2" })]),
+                inPackage("hl7.fhir.r6.core#6.0.0-ballot2", [ensureDependency({ "hl7.terminology": "6.0.2" })]),
             ],
         },
     },
 })
-    .fromPackage("hl7.fhir.r4.core", "4.0.1")
-    .fromPackage("hl7.fhir.r5.core", "5.0.0")
-    .fromPackage("hl7.fhir.r6.core", "6.0.0-ballot2")
+    .fromPackage("hl7.fhir.r4.core#4.0.1")
+    .fromPackage("hl7.fhir.r5.core#5.0.0")
+    .fromPackage("hl7.fhir.r6.core#6.0.0-ballot2")
     .throwException()
     .typescript({ withDebugComment: false, generateProfile: false })
     .typeSchema({
