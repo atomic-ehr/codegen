@@ -147,9 +147,9 @@ export class Python extends SectionWriter<PythonGeneratorOptions> {
 
     private generateRootInit(packages: TypeSchemaPackages): void {
         this.generateDisclaimer();
-        const imports = createImportRenderer(this);
-        const models = this.collectAndImportAllModels(imports, packages);
-        this.generateModelRebuilds(models);
+        const models = this.importUnambiguousModels(createImportRenderer(this), packages);
+        this.line();
+        this.generateExportsDeclaration(undefined, models);
     }
 
     private collectPackages(tsIndex: TypeSchemaIndex): TypeSchemaPackages {
@@ -165,18 +165,28 @@ export class Python extends SectionWriter<PythonGeneratorOptions> {
         return packages;
     }
 
-    private collectAndImportAllModels(imports: ImportRenderer, packages: TypeSchemaPackages): string[] {
-        const models: string[] = [];
+    /** Re-export every model whose name belongs to a single package. Several FHIR releases in one tree
+     *  each define `Patient`; those are reachable only through their package, never as "the last one wins". */
+    private importUnambiguousModels(imports: ImportRenderer, packages: TypeSchemaPackages): string[] {
+        const modules: { module: string; names: string[] }[] = [];
+        const collect: ImportRenderer = (module, ...names) => modules.push({ module, names });
         for (const [packageName, { complexTypes, resources }] of Object.entries(packages)) {
             if (resources.length === 0) continue;
             const fullPyPackageName = pyFhirPackageByName(this.opts.rootPackageName, packageName);
-            models.push(...this.importComplexTypes(imports, fullPyPackageName, complexTypes));
-            models.push(...this.importResources(imports, fullPyPackageName, false, resources));
+            this.importComplexTypes(collect, fullPyPackageName, complexTypes);
+            this.importResources(collect, fullPyPackageName, resources);
         }
-        this.line();
-        return models;
+        const owners: Record<string, number> = {};
+        for (const name of modules.flatMap(({ names }) => names)) owners[name] = (owners[name] ?? 0) + 1;
+        for (const { module, names } of modules) {
+            const unambiguous = names.filter((name) => owners[name] === 1);
+            if (unambiguous.length > 0) imports(module, ...unambiguous);
+        }
+        return Object.keys(owners).filter((name) => owners[name] === 1);
     }
 
+    /** Rebuilt in the package's own `__init__.py`: pydantic resolves forward references in the calling
+     *  module's namespace, which must hold this package's `Extension`, not another release's. */
     private generateModelRebuilds(models: readonly string[]): void {
         for (const modelName of [...models].sort()) {
             this.line(`${modelName}.model_rebuild()`);
@@ -214,14 +224,19 @@ export class Python extends SectionWriter<PythonGeneratorOptions> {
         const imports = createImportRenderer(this);
         const pyPackageName = pyFhirPackageByName(this.opts.rootPackageName, packageName);
         const profileNames = collectProfileClassNames(profiles);
-        if (resources.length > 0) this.importComplexTypes(imports, pyPackageName, complexTypes);
-        const resourceNames = this.importResources(imports, pyPackageName, true, resources);
+        const complexTypeNames =
+            resources.length > 0 ? this.importComplexTypes(imports, pyPackageName, complexTypes) : [];
+        const resourceNames = this.importResources(imports, pyPackageName, resources);
         this.importPackageProfiles(imports, profileNames);
         this.line();
         this.generateExportsDeclaration(resources.length > 0 ? complexTypes : undefined, [
             ...resourceNames,
             ...profileNames,
         ]);
+        if (resources.length > 0) {
+            this.line();
+            this.generateModelRebuilds([...complexTypeNames, ...resourceNames]);
+        }
     }
 
     /** Re-export a package's profile classes from its `__init__.py`, so they are
@@ -248,16 +263,13 @@ export class Python extends SectionWriter<PythonGeneratorOptions> {
     private importResources(
         imports: ImportRenderer,
         fullPyPackageName: string,
-        importEmptyResources: boolean,
         packageResources?: SpecializationTypeSchema[],
     ): string[] {
         if (!packageResources || packageResources.length === 0) return [];
         const allResourceNames: string[] = [];
 
         for (const resource of packageResources) {
-            const names = this.importOneResource(imports, resource, fullPyPackageName);
-            if (!importEmptyResources && !resource.fields) continue;
-            allResourceNames.push(...names);
+            allResourceNames.push(...this.importOneResource(imports, resource, fullPyPackageName));
         }
 
         return allResourceNames;
