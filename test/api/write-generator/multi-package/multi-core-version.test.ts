@@ -91,3 +91,27 @@ describe("Terminology per release in one build", async () => {
         expect(lines).toMatchSnapshot();
     });
 });
+
+describe("Python models per release in one build", async () => {
+    const result = await new APIBuilder({ logger: mkSilentLogger() })
+        .fromPackage("hl7.fhir.r4.core#4.0.1")
+        .fromPackage("hl7.fhir.r5.core#5.0.0")
+        .fromPackage("hl7.fhir.r6.core#6.0.0-ballot2")
+        .typeSchema({ treeShake: Object.fromEntries(RELEASE_KEYS.map((key) => [key, { [PATIENT]: {} }])) })
+        .python({ inMemoryOnly: true, client: "none" })
+        .throwException()
+        .generate();
+
+    it("where Patient is imported and rebuilt, by __init__.py", () => {
+        const lines = Object.fromEntries(
+            Object.entries(result.filesGenerated.python ?? {})
+                .filter(([path]) => path.endsWith("/__init__.py"))
+                .sort(([a], [b]) => a.localeCompare(b))
+                .map(([path, src]) => [
+                    path,
+                    src.split("\n").filter((l) => l.includes(".patient import") || l === "Patient.model_rebuild()"),
+                ]),
+        );
+        expect(lines).toMatchSnapshot();
+    });
+});
