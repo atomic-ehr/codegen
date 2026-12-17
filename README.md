@@ -192,7 +192,7 @@ The `APIBuilder` provides a fluent interface for configuring and generating code
 const builder = new APIBuilder()
 
     // Input sources (choose one or combine)
-    .fromPackage("hl7.fhir.r4.core", "4.0.1") // NPM registry package
+    .fromPackage("hl7.fhir.r4.core#4.0.1")    // NPM registry package (or "hl7.fhir.r4.core", "4.0.1")
     .fromPackageRef("https://...package.tgz") // Remote TGZ file
     .localStructureDefinitions({ ... })       // Loose JSON files
 

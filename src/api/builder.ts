@@ -26,7 +26,7 @@ import { promoteLogical } from "@root/typeschema/ir/logic-promotion";
 import { treeShake } from "@root/typeschema/ir/tree-shake";
 import type { IrConf } from "@root/typeschema/ir/types";
 import { type Register, registerFromManager } from "@root/typeschema/register";
-import { type PackageMeta, packageMetaToNpm } from "@root/typeschema/types";
+import { fhirToPackageMeta, type PackageMeta, packageMetaToNpm } from "@root/typeschema/types";
 import { mkTypeSchemaIndex, type TypeSchemaIndex } from "@root/typeschema/utils";
 import type { CodegenLogManager } from "@root/utils/log";
 import { mkLogger } from "@root/utils/log";
@@ -334,8 +334,12 @@ export class APIBuilder {
         this.options = opts;
     }
 
+    /** A FHIR package id (`"hl7.fhir.r4.core#4.0.1"`), or a name and a version; no version means the latest. */
     fromPackage(packageName: string, version?: string): APIBuilder {
-        const pkg = packageMetaToNpm({ name: packageName, version: version || "latest" });
+        const parsed = fhirToPackageMeta(packageName);
+        if (parsed.version && version)
+            throw new Error(`fromPackage: "${packageName}" already has a version, got "${version}" too`);
+        const pkg = packageMetaToNpm({ name: parsed.name, version: version || parsed.version || "latest" });
         this.managerInput.npmPackages.push(pkg);
         return this;
     }
