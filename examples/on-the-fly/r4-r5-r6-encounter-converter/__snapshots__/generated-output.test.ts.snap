@@ -1,0 +1,17 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`generated output the status binding, by release 1`] = `
+{
+  "hl7-fhir-r4-core": "status: ("planned" | "arrived" | "triaged" | "in-progress" | "onleave" | "finished" | "cancelled" | "entered-in-error" | "unknown");",
+  "hl7-fhir-r5-core": "status: ("planned" | "in-progress" | "on-hold" | "discharged" | "completed" | "cancelled" | "discontinued" | "entered-in-error" | "unknown");",
+  "hl7-fhir-r6-core": "status: ("planned" | "in-progress" | "on-hold" | "discharged" | "completed" | "cancelled" | "discontinued" | "entered-in-error" | "unknown");",
+}
+`;
+
+exports[`generated output the class binding, by release 1`] = `
+{
+  "hl7-fhir-r4-core": ""class": Coding;",
+  "hl7-fhir-r5-core": ""class"?: CodeableConcept<("IMP" | "AMB" | "OBSENC" | "EMER" | "VR" | "HH" | string)>[];",
+  "hl7-fhir-r6-core": ""class"?: CodeableConcept<("IMP" | "AMB" | "OBSENC" | "EMER" | "VR" | "HH" | string)>[];",
+}
+`;
