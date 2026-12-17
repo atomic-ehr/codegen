@@ -80,7 +80,11 @@ describe("APIBuilder.fromPackage", () => {
             .fromPackage("hl7.fhir.r5.core", "5.0.0")
             .fromPackage("hl7.fhir.r6.core");
 
-        expect(npmPackages(builder)).toEqual(["hl7.fhir.r4.core@4.0.1", "hl7.fhir.r5.core@5.0.0", "hl7.fhir.r6.core@latest"]);
+        expect(npmPackages(builder)).toEqual([
+            "hl7.fhir.r4.core@4.0.1",
+            "hl7.fhir.r5.core@5.0.0",
+            "hl7.fhir.r6.core@latest",
+        ]);
     });
 
     it("throws when the version is given twice", () => {
