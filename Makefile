@@ -25,7 +25,8 @@ VERSION = $(shell cat package.json | grep version | sed -E 's/ *"version": "//' 
 	test-mustache-java-r4-example \
 	test-csharp-sdk generate-python-r4-us-core-sdk \
 	python-r4-us-core-test-setup \
-	test-python-sdk test-python-r4-us-core-example
+	test-python-sdk test-python-r4-us-core-example \
+	test-on-the-fly-python-r4-r5-r6-encounter-converter
 
 all: test test-typescript-r4-us-core-example test-typescript-custom-packages-example lint-unsafe test-all-example-generation
 
@@ -152,3 +153,20 @@ test-python-sdk: typecheck prepare-aidbox-runme generate-python-r4-us-core-sdk p
 	cd $(PYTHON_R4_US_CORE_EXAMPLE) && \
 	     . venv/bin/activate && \
 	     python -m pytest test_sdk.py -v
+
+PYTHON_ENCOUNTER_CONVERTER_EXAMPLE=./examples/on-the-fly/python-r4-r5-r6-encounter-converter
+
+# Not part of test-on-the-fly-example, which needs no Python.
+test-on-the-fly-python-r4-r5-r6-encounter-converter: typecheck
+	$(TYPECHECK) --project $(PYTHON_ENCOUNTER_CONVERTER_EXAMPLE)/tsconfig.json
+	bun run $(PYTHON_ENCOUNTER_CONVERTER_EXAMPLE)/generate.ts
+	@if [ ! -x "$(PYTHON_ENCOUNTER_CONVERTER_EXAMPLE)/venv/bin/ruff" ]; then \
+		cd $(PYTHON_ENCOUNTER_CONVERTER_EXAMPLE) && \
+		$(PYTHON) -m venv venv && \
+		venv/bin/pip install -r fhir_types/requirements.txt -r requirements-test.txt; \
+	fi
+	cd $(PYTHON_ENCOUNTER_CONVERTER_EXAMPLE) && \
+	     . venv/bin/activate && \
+	     mypy . && \
+	     ruff check --isolated --select F401,F811,F841,I . && \
+	     python -m pytest -v

@@ -153,6 +153,25 @@ jobs:
       - name: Run tests
         run: make test-on-the-fly-example
 
+  test-on-the-fly-python-r4-r5-r6-encounter-converter:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run tests
+        run: make test-on-the-fly-python-r4-r5-r6-encounter-converter
+
   test-mustache-java-r4-example:
     runs-on: ubuntu-latest
 
