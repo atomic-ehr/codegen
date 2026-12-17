@@ -114,8 +114,8 @@ R4 core bundles the HL7 terminology CodeSystems; R5 and R6 moved them out to `hl
 ```ts
 patches: {
     packageJson: [
-        inPackage("hl7.fhir.r5.core", [ensureDependency({ "hl7.terminology": "6.0.2" })]),
-        inPackage("hl7.fhir.r6.core", [ensureDependency({ "hl7.terminology": "6.0.2" })]),
+        inPackage("hl7.fhir.r5.core#5.0.0", [ensureDependency({ "hl7.terminology": "6.0.2" })]),
+        inPackage("hl7.fhir.r6.core#6.0.0-ballot2", [ensureDependency({ "hl7.terminology": "6.0.2" })]),
     ],
 }
 ```
