@@ -10,9 +10,9 @@ const RELEASE_KEYS = ["hl7.fhir.r4.core#4.0.1", "hl7.fhir.r5.core#5.0.0", "hl7.f
 
 const generate = (treeShake: TreeShakeConf) =>
     new APIBuilder({ logger: mkSilentLogger() })
-        .fromPackage("hl7.fhir.r4.core", "4.0.1")
-        .fromPackage("hl7.fhir.r5.core", "5.0.0")
-        .fromPackage("hl7.fhir.r6.core", "6.0.0-ballot2")
+        .fromPackage("hl7.fhir.r4.core#4.0.1")
+        .fromPackage("hl7.fhir.r5.core#5.0.0")
+        .fromPackage("hl7.fhir.r6.core#6.0.0-ballot2")
         .typeSchema({ treeShake })
         .typescript({ inMemoryOnly: true, withDebugComment: false, generateProfile: false })
         .throwException()
@@ -67,9 +67,9 @@ describe("Terminology per release in one build", async () => {
             },
         },
     })
-        .fromPackage("hl7.fhir.r4.core", "4.0.1")
-        .fromPackage("hl7.fhir.r5.core", "5.0.0")
-        .fromPackage("hl7.fhir.r6.core", "6.0.0-ballot2")
+        .fromPackage("hl7.fhir.r4.core#4.0.1")
+        .fromPackage("hl7.fhir.r5.core#5.0.0")
+        .fromPackage("hl7.fhir.r6.core#6.0.0-ballot2")
         .typeSchema({ treeShake: Object.fromEntries(RELEASE_KEYS.map((key) => [key, { [PATIENT]: {} }])) })
         .typescript({ inMemoryOnly: true, withDebugComment: false, generateProfile: false })
         .throwException()
