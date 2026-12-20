@@ -75,5 +75,8 @@
     "brace-expansion": "^5.0.12",
     "picomatch": ">=4.0.4",
     "esbuild": ">=0.28.1"
+  },
+  "patchedDependencies": {
+    "@atomic-ehr/fhir-canonical-manager@0.0.28": "patches/@atomic-ehr%2Ffhir-canonical-manager@0.0.28.patch"
   }
 }

@@ -13,6 +13,9 @@ export default defineConfig([
 		splitting: false,
 		treeshake: true,
 		external: [], // Bundle everything - no external deps
+		// Carries patches/@atomic-ehr%2Ffhir-canonical-manager@0.0.28.patch into the published build;
+		// tsup otherwise leaves production dependencies external.
+		noExternal: [/^@atomic-ehr\/fhir-canonical-manager(\/|$)/],
 		esbuildOptions(options) {
 			options.platform = "node";
 			options.target = "node20";
@@ -33,6 +36,7 @@ export default defineConfig([
 		splitting: false,
 		treeshake: true,
 		external: [], // Bundle everything
+		noExternal: [/^@atomic-ehr\/fhir-canonical-manager(\/|$)/],
 		esbuildOptions(options) {
 			options.platform = "node";
 			options.target = "node20";

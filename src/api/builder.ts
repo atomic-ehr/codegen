@@ -390,6 +390,11 @@ export class APIBuilder {
         this.manager =
             injectedManager ??
             CanonicalManager({
+                // generate() registers every root first and then calls init() once, so only the
+                // complete package set is installed and indexed. `deferInit` comes from
+                // patches/@atomic-ehr%2Ffhir-canonical-manager@0.0.28.patch; the spread keeps this
+                // compiling against the stock declarations, whose runtime ignores the option.
+                ...{ deferInit: true },
                 packages: [],
                 workingDir: cm.workingDir ?? ".codegen-cache/canonical-manager-cache",
                 registry: cm.registry,

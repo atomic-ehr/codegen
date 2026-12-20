@@ -1,0 +1,143 @@
+diff --git a/dist/manager/canonical.js b/dist/manager/canonical.js
+index cdedf1f25ea721c4a88e172fdbb3f0ea0c0f9049..97cde8ec288de3418580aab0af430f363e804e18 100644
+--- a/dist/manager/canonical.js
++++ b/dist/manager/canonical.js
+@@ -1,6 +1,8 @@
+ import { createHash } from "node:crypto";
+ import * as afs from "node:fs/promises";
++import { createReadStream } from "node:fs";
+ import * as Path from "node:path";
++import { createGunzip } from "node:zlib";
+ import { cacheRecordPaths, calculatePackageLockHash, createCacheRecord, flushCache as flushCacheFromDisk, loadCacheRecordFromDisk, saveCacheRecordToDisk, } from "../cache.js";
+ import { DEFAULT_REGISTRY } from "../constants.js";
+ import { ensureDir, fileExists } from "../fs/index.js";
+@@ -86,6 +88,51 @@ const createLocalCacheKeyPart = async (config) => {
+         sourceHash,
+     });
+ };
++// Reads `<root>/package.json` from an npm-style .tgz without installing it. Returns undefined when
++// the archive has no such entry; the caller then identifies the package by installing it.
++const readTgzPackageJson = async (archivePath) => {
++    let buffered = Buffer.alloc(0);
++    let skip = 0;
++    const source = createReadStream(archivePath);
++    const gunzip = createGunzip();
++    source.on("error", (error) => gunzip.destroy(error));
++    try {
++    for await (const chunk of source.pipe(gunzip)) {
++        buffered = Buffer.concat([buffered, chunk]);
++        while (true) {
++            if (skip > 0) {
++                const dropped = Math.min(skip, buffered.length);
++                buffered = buffered.subarray(dropped);
++                skip -= dropped;
++                if (skip > 0) break;
++            }
++            if (buffered.length < 512) break;
++            const header = buffered.subarray(0, 512);
++            if (header.every((byte) => byte === 0)) return undefined;
++            const field = (start, length) => {
++                const raw = header.subarray(start, start + length);
++                const end = raw.indexOf(0);
++                return raw.subarray(0, end < 0 ? raw.length : end).toString("utf8");
++            };
++            const prefix = field(345, 155);
++            const name = prefix ? `${prefix}/${field(0, 100)}` : field(0, 100);
++            const size = Number.parseInt(field(124, 12).trim() || "0", 8);
++            const type = field(156, 1);
++            if ((type === "0" || type === "") && /^[^/]+\/package\.json$/.test(name)) {
++                if (buffered.length < 512 + size) break;
++                return JSON.parse(buffered.subarray(512, 512 + size).toString("utf8"));
++            }
++            buffered = buffered.subarray(512);
++            skip = Math.ceil(size / 512) * 512;
++        }
++    }
++    }
++    finally {
++        source.destroy();
++    }
++    return undefined;
++};
++const hashFile = async (filePath) => createHash("sha256").update(await afs.readFile(filePath)).digest("hex");
+ export const createCanonicalManager = (config) => {
+     const workingDir = config.workingDir;
+     const packageSpecs = [...(config.packages ?? [])].map(normalizePackageSpec);
+@@ -95,9 +142,11 @@ export const createCanonicalManager = (config) => {
+     if (!packageManager) {
+         throw new Error("No package manager found. Please install bun or npm, or set Config.packageManager.");
+     }
++    const archiveHashes = new Map();
+     const getCacheKeyPackages = () => {
+         const localParts = Array.from(localPackages.values()).map((entry) => entry.cacheKeyPart);
+-        return [...packageSpecs, ...localParts];
++        const archiveParts = Array.from(archiveHashes.entries()).map(([path, sha256]) => JSON.stringify({ type: "tgz", path, sha256 }));
++        return [...packageSpecs, ...localParts, ...archiveParts];
+     };
+     const refreshLocalPackageCacheKeys = async () => {
+         if (localPackages.size === 0)
+@@ -158,10 +207,14 @@ export const createCanonicalManager = (config) => {
+             throw new Error("CanonicalManager not initialized. Call init() first.");
+         }
+     };
++    // With `deferInit`, an addition only registers its input; the caller's next init() builds one
++    // index for the complete package set instead of one for every intermediate set.
+     const rebuildWithCurrentConfig = async () => {
+         if (initialized) {
+             await destroy();
+         }
++        if (config.deferInit)
++            return;
+         await init();
+     };
+     const packageRefToPackageMeta = async () => {
+@@ -234,6 +287,9 @@ export const createCanonicalManager = (config) => {
+             });
+         }
+         await refreshLocalPackageCacheKeys();
++        for (const archivePath of archiveHashes.keys()) {
++            archiveHashes.set(archivePath, await hashFile(archivePath));
++        }
+         await ensureDir(workingDir);
+         if (config.dropCache) {
+             await flushCacheFromDisk(workingDir);
+@@ -297,6 +353,11 @@ export const createCanonicalManager = (config) => {
+         if (packagesToAdd.length !== 0) {
+             packageSpecs.push(...packagesToAdd);
+         }
++        if (config.deferInit) {
++            if (initialized && packagesToAdd.length > 0)
++                await destroy();
++            return {};
++        }
+         if (!initialized) {
+             await init();
+             return packageRefToPackageMeta();
+@@ -440,8 +501,25 @@ export const createCanonicalManager = (config) => {
+             throw new Error(`Package ${packageName} not found`);
+         return pkg.packageJson;
+     };
+-    const addTgzPackage = async (config) => {
+-        const archivePath = Path.resolve(config.archivePath);
++    const addTgzPackage = async (tgzConfig) => {
++        const archivePath = Path.resolve(tgzConfig.archivePath);
++        if (config.deferInit) {
++            if (!(await fileExists(archivePath))) {
++                throw new Error(`TGZ archive not found: ${archivePath}`);
++            }
++            const isFile = (await afs.stat(archivePath)).isFile();
++            const packageJson = isFile ? await readTgzPackageJson(archivePath).catch(() => undefined) : undefined;
++            if (packageJson?.name && packageJson?.version) {
++                const meta = { name: packageJson.name, version: packageJson.version };
++                pathPackageMeta.set(archivePath, meta);
++                archiveHashes.set(archivePath, await hashFile(archivePath));
++                if (!packageSpecs.includes(archivePath)) {
++                    packageSpecs.push(archivePath);
++                }
++                await rebuildWithCurrentConfig();
++                return meta;
++            }
++        }
+         const { npmPackagePath } = cacheRecordPaths(workingDir, packageManager, getCacheKeyPackages());
+         await ensureDir(npmPackagePath);
+         const { name, version } = await installTgzPackage(archivePath, npmPackagePath, packageManager, registry);
