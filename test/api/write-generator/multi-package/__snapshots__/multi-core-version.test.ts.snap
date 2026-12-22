@@ -181,3 +181,76 @@ exports[`Python models per release in one build where Patient is imported and re
   ],
 }
 `;
+
+exports[`C# types per release in one build every emitted file, by namespace 1`] = `
+{
+  "generated/types/Client.cs": [
+    "namespace CSharpSDK.Client;",
+  ],
+  "generated/types/Helper.cs": [
+    "namespace CSharpSDK;",
+  ],
+  "generated/types/Hl7FhirR4Core/DomainResource.cs": [
+    "namespace FhirTypes.Hl7FhirR4Core;",
+  ],
+  "generated/types/Hl7FhirR4Core/Hl7FhirR4CoreEnums.cs": [
+    "namespace FhirTypes.Hl7FhirR4Core;",
+  ],
+  "generated/types/Hl7FhirR4Core/Patient.cs": [
+    "namespace FhirTypes.Hl7FhirR4Core;",
+  ],
+  "generated/types/Hl7FhirR4Core/Resource.cs": [
+    "namespace FhirTypes.Hl7FhirR4Core;",
+  ],
+  "generated/types/Hl7FhirR4CoreResourceDictionary.cs": [
+    "namespace FhirTypes;",
+  ],
+  "generated/types/Hl7FhirR5Core/DomainResource.cs": [
+    "namespace FhirTypes.Hl7FhirR5Core;",
+  ],
+  "generated/types/Hl7FhirR5Core/Hl7FhirR5CoreEnums.cs": [
+    "namespace FhirTypes.Hl7FhirR5Core;",
+  ],
+  "generated/types/Hl7FhirR5Core/Patient.cs": [
+    "namespace FhirTypes.Hl7FhirR5Core;",
+  ],
+  "generated/types/Hl7FhirR5Core/Resource.cs": [
+    "namespace FhirTypes.Hl7FhirR5Core;",
+  ],
+  "generated/types/Hl7FhirR5CoreResourceDictionary.cs": [
+    "namespace FhirTypes;",
+  ],
+  "generated/types/Hl7FhirR6Core/DomainResource.cs": [
+    "namespace FhirTypes.Hl7FhirR6Core;",
+  ],
+  "generated/types/Hl7FhirR6Core/Hl7FhirR6CoreEnums.cs": [
+    "namespace FhirTypes.Hl7FhirR6Core;",
+  ],
+  "generated/types/Hl7FhirR6Core/Patient.cs": [
+    "namespace FhirTypes.Hl7FhirR6Core;",
+  ],
+  "generated/types/Hl7FhirR6Core/Resource.cs": [
+    "namespace FhirTypes.Hl7FhirR6Core;",
+  ],
+  "generated/types/Hl7FhirR6CoreResourceDictionary.cs": [
+    "namespace FhirTypes;",
+  ],
+  "generated/types/Usings.cs": [],
+  "generated/types/base.cs": [
+    "namespace FhirTypes;",
+  ],
+}
+`;
+
+exports[`C# types per release in one build how many times each file declares Coding and ResourceDictionary 1`] = `
+{
+  "Coding": {
+    "generated/types/base.cs": 3,
+  },
+  "ResourceDictionary": {
+    "generated/types/Hl7FhirR4CoreResourceDictionary.cs": 1,
+    "generated/types/Hl7FhirR5CoreResourceDictionary.cs": 1,
+    "generated/types/Hl7FhirR6CoreResourceDictionary.cs": 1,
+  },
+}
+`;
