@@ -139,9 +139,15 @@ describe("C# types per release in one build", async () => {
         const declarations = (name: string) =>
             Object.fromEntries(
                 files
-                    .map(([path, src]) => [path, src.match(new RegExp(`\\bclass ${name}\\b`, "g"))?.length ?? 0] as const)
+                    .map(
+                        ([path, src]) =>
+                            [path, src.match(new RegExp(`\\bclass ${name}\\b`, "g"))?.length ?? 0] as const,
+                    )
                     .filter(([, count]) => count > 0),
             );
-        expect({ Coding: declarations("Coding"), ResourceDictionary: declarations("ResourceDictionary") }).toMatchSnapshot();
+        expect({
+            Coding: declarations("Coding"),
+            ResourceDictionary: declarations("ResourceDictionary"),
+        }).toMatchSnapshot();
     });
 });
