@@ -86,7 +86,7 @@ describe("CDA", async () => {
         });
 
         it("should generate base helper files", () => {
-            expect(result.filesGenerated.csharp!["generated/types/base.cs"]).toBeDefined();
+            expect(result.filesGenerated.csharp!["generated/types/Hl7FhirR5Core/base.cs"]).toBeDefined();
             expect(result.filesGenerated.csharp!["generated/types/Helper.cs"]).toBeDefined();
         });
     });

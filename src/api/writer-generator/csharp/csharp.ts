@@ -42,6 +42,8 @@ const PRIMITIVE_TYPE_MAP: Record<string, string> = {
 
 const RESERVED_TYPE_NAMES = ["Reference", "Expression"];
 
+const RESOURCE_URL = "http://hl7.org/fhir/StructureDefinition/Resource";
+
 const getFieldModifiers = (field: Field) => {
     return field.required ? ["required"] : [];
 };
@@ -116,10 +118,12 @@ export class CSharp extends Writer<CSharpGeneratorOptions> {
         this.tsIndex = typeSchemaIndex;
         const complexTypes = typeSchemaIndex.collectComplexTypes();
         const resources = typeSchemaIndex.collectResources();
-        const packages = Array.from(new Set(resources.map((r) => formatName(r.identifier.package))));
+        const packages = Array.from(
+            new Set([...complexTypes, ...resources].map((s) => formatName(s.identifier.package))),
+        );
 
         this.generateAllFiles(complexTypes, resources, packages);
-        this.copyStaticFiles();
+        this.copyStaticFiles(resources);
     }
 
     private generateAllFiles(
@@ -128,10 +132,10 @@ export class CSharp extends Writer<CSharpGeneratorOptions> {
         packages: string[],
     ): void {
         this.generateUsingFile(packages);
-        this.generateBaseTypes(complexTypes);
+        this.generateBaseTypes(complexTypes, packages);
         this.generateResources(resources);
         this.generateEnumFiles(packages);
-        this.generateResourceDictionaries(resources, packages);
+        this.generateResourceDictionary(resources);
         this.generateHelperFile();
     }
 
@@ -258,19 +262,23 @@ export class CSharp extends Writer<CSharpGeneratorOptions> {
         for (const using of globalUsings) this.lineSM("global", "using", using);
     }
 
-    private generateBaseTypes(complexTypes: SpecializationTypeSchema[]): void {
-        this.cd("/", async () => {
-            this.cat("base.cs", () => {
-                this.generateDisclaimer();
-                this.line();
-                this.lineSM("namespace", this.opts.rootNamespace);
+    /** Complex types live in their package's namespace, like resources: several core releases
+     *  define the same names (`Coding`, `Period`, ...). */
+    private generateBaseTypes(complexTypes: SpecializationTypeSchema[], packages: string[]): void {
+        for (const packageName of packages) {
+            const packageTypes = complexTypes.filter((s) => formatName(s.identifier.package) === packageName);
+            if (packageTypes.length === 0) continue;
 
-                for (const schema of complexTypes) {
-                    const packageName = formatName(schema.identifier.package);
-                    this.generateType(schema, packageName);
-                }
+            this.cd(`/${packageName}`, async () => {
+                this.cat("base.cs", () => {
+                    this.generateDisclaimer();
+                    this.line();
+                    this.lineSM("namespace", `${this.opts.rootNamespace}.${packageName}`);
+
+                    for (const schema of packageTypes) this.generateType(schema, packageName);
+                });
             });
-        });
+        }
     }
 
     private generateResources(resources: SpecializationTypeSchema[]): void {
@@ -329,37 +337,33 @@ export class CSharp extends Writer<CSharpGeneratorOptions> {
         this.line();
     }
 
-    private generateResourceDictionaries(resources: SpecializationTypeSchema[], packages: string[]): void {
+    /** One dictionary for all packages: each `typeof` names its package's class. */
+    private generateResourceDictionary(resources: SpecializationTypeSchema[]): void {
+        if (resources.length === 0) return;
         this.cd("/", async () => {
-            for (const packageName of packages) {
-                const packageResources = resources.filter((r) => formatName(r.identifier.package) === packageName);
-
-                if (packageResources.length === 0) return;
-
-                this.cat(`${packageName}ResourceDictionary.cs`, () => {
-                    this.generateDisclaimer();
-                    this.line();
-                    this.lineSM(`namespace ${this.opts.rootNamespace}`);
-                    this.generateResourceDictionaryClass(packageName, packageResources);
+            this.cat("ResourceDictionary.cs", () => {
+                this.generateDisclaimer();
+                this.line();
+                this.lineSM(`namespace ${this.opts.rootNamespace}`);
+                this.curlyBlock(["public", "static", "class", "ResourceDictionary"], () => {
+                    this.curlyBlock(["public static readonly Dictionary<Type, string> Map = new()"], () => {
+                        for (const schema of resources) {
+                            const packageName = formatName(schema.identifier.package);
+                            const typeName = schema.identifier.name;
+                            this.line(`{ typeof(${packageName}.${typeName}), "${typeName}" },`);
+                        }
+                    });
+                    this.lineSM();
                 });
-            }
-        });
-    }
-
-    private generateResourceDictionaryClass(packageName: string, resources: SpecializationTypeSchema[]): void {
-        this.curlyBlock(["public", "static", "class", "ResourceDictionary"], () => {
-            this.curlyBlock(["public static readonly Dictionary<Type, string> Map = new()"], () => {
-                for (const schema of resources) {
-                    const typeName = schema.identifier.name;
-                    this.line(`{ typeof(${packageName}.${typeName}), "${typeName}" },`);
-                }
             });
-            this.lineSM();
         });
     }
 
-    private copyStaticFiles(): void {
-        this.cp("Client.cs", "Client.cs");
+    /** `Client.cs` is written against a single release's `Resource`, so it is left out when
+     *  several packages (core releases) define it. */
+    private copyStaticFiles(resources: SpecializationTypeSchema[]): void {
+        const resourceDefinitions = resources.filter((s) => s.identifier.url === RESOURCE_URL).length;
+        if (resourceDefinitions <= 1) this.cp("Client.cs", "Client.cs");
         this.cp("Helper.cs", "Helper.cs");
     }
 
