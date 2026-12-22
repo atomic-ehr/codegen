@@ -298,7 +298,11 @@ export class TypeScript extends SectionWriter<TypeScriptOptions> {
 
             // FIXME: actually, duplication may means internal error...
             exports = Object.values(
-                Object.fromEntries(exports.map((exp) => [exp.resourceName.toLowerCase(), exp])),
+                Object.fromEntries(
+                    exports
+                        .filter((exp) => exp.typeExports.length + exp.valueExports.length > 0)
+                        .map((exp) => [exp.resourceName.toLowerCase(), exp]),
+                ),
             ).sort((a, b) => a.resourceName.localeCompare(b.resourceName));
 
             for (const exp of exports) {
