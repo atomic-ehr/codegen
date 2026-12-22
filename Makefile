@@ -26,7 +26,8 @@ VERSION = $(shell cat package.json | grep version | sed -E 's/ *"version": "//' 
 	test-csharp-sdk generate-python-r4-us-core-sdk \
 	python-r4-us-core-test-setup \
 	test-python-sdk test-python-r4-us-core-example \
-	test-on-the-fly-python-r4-r5-r6-encounter-converter
+	test-on-the-fly-python-r4-r5-r6-encounter-converter \
+	test-on-the-fly-csharp-r4-r5-r6-encounter-converter
 
 all: test test-typescript-r4-us-core-example test-typescript-custom-packages-example lint-unsafe test-all-example-generation
 
@@ -115,6 +116,14 @@ test-csharp-sdk: typecheck prepare-aidbox-runme
 	cd examples/csharp && dotnet restore
 	cd examples/csharp && dotnet build
 	cd examples/csharp && dotnet test
+
+CSHARP_ENCOUNTER_CONVERTER_EXAMPLE=./examples/on-the-fly/csharp-r4-r5-r6-encounter-converter
+
+# Not part of test-on-the-fly-example, which needs no .NET.
+test-on-the-fly-csharp-r4-r5-r6-encounter-converter: typecheck
+	$(TYPECHECK) --project $(CSHARP_ENCOUNTER_CONVERTER_EXAMPLE)/tsconfig.json
+	bun run $(CSHARP_ENCOUNTER_CONVERTER_EXAMPLE)/generate.ts
+	cd $(CSHARP_ENCOUNTER_CONVERTER_EXAMPLE) && dotnet test
 
 PYTHON=python3.13
 PYTHON_R4_US_CORE_EXAMPLE=./examples/python-r4-us-core

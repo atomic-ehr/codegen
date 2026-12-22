@@ -163,6 +163,10 @@ jobs:
         with:
           python-version: "3.13"
 
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
@@ -171,6 +175,9 @@ jobs:
 
       - name: Run Python tests
         run: make test-on-the-fly-python-r4-r5-r6-encounter-converter
+
+      - name: Run C# tests
+        run: make test-on-the-fly-csharp-r4-r5-r6-encounter-converter
 
   test-mustache-java-r4-example:
     runs-on: ubuntu-latest
