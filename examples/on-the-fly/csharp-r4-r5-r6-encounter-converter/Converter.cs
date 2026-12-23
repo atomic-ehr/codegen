@@ -23,7 +23,7 @@ public static class Converter
 
     private static readonly HashSet<string> SupportedElements =
     [
-        "id", "status", "class", "subject", "period", "participant", "reasonCode", "reasonReference", "extension",
+        "resourceType", "id", "status", "class", "subject", "period", "participant", "reasonCode", "reasonReference", "extension",
     ];
 
     private const string SubjectStatusSystem = "http://terminology.hl7.org/CodeSystem/encounter-subject-status";

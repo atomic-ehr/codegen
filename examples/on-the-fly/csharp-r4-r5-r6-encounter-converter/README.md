@@ -55,11 +55,10 @@ Values R5 did not affect, such as a `Dosage` with only `text`, go through. Top-l
 
 `StatusR4ToR5` switches over the generated R4 enum, and the project turns CS8509 into an error, so a missing R4 code fails to compile. An R5 code that does not exist is a missing enum member, which fails to compile too.
 
-## What the C# output does not cover
+## What this example does not cover
 
-- **Contained resources**: `Contained` is typed `Resource[]`, and `System.Text.Json` writes only the fields of the declared type. The converter rejects `contained` as not implemented, and R5 → R6 does not demonstrate it.
+- **Contained resources**: each contained resource would need its own R4 → R5 conversion, so the converter rejects `contained` as not implemented, and R5 → R6 does not demonstrate it.
 - **Primitive extensions** (`_start`): the C# generator does not emit them, so the `Period._start` case from the other versions has no counterpart.
-- **`resourceType`**: the classes have no such property, so the JSON this example compares leaves it out.
 
 ## Tests
 

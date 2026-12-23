@@ -40,6 +40,7 @@ public class EncounterConversionTests
 
         AssertJson(r5, $$"""
             {
+              "resourceType": "Encounter",
               "id": "enc-1",
               "status": "completed",
               "class": [{ "coding": [{ "system": "{{ActCode}}", "code": "AMB" }] }],
