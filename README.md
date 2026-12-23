@@ -62,6 +62,7 @@ A powerful, extensible code generation toolkit for FHIR ([Fast Healthcare Intero
 | Primitive Extensions              | yes        | opt-in  | no   | no       |
 | Profiles                          | yes        | yes     | no   | no       |
 | Profile Validation                | yes        | yes     | no   | no       |
+| Multiple core packages (R4/R5/R6) | yes        | yes     | yes  | no       |
 
 ## Guides
 
@@ -171,6 +172,7 @@ See the [examples/](examples/) directory for working demonstrations:
 
 - **[typescript-r4-us-core/](examples/typescript-r4-us-core/)** - FHIR R4 core + US Core type generation with resource creation, profiles, and extensions
 - **[on-the-fly/ccda/](examples/on-the-fly/ccda/)** - C-CDA on FHIR type generation (logical models, generated on the fly)
+- **[on-the-fly/r4-r5-r6-encounter-converter/](examples/on-the-fly/r4-r5-r6-encounter-converter/)** - R4, R5 and R6 types from one builder, with an `Encounter` converted R4 → R5 → R6 (also in [Python](examples/on-the-fly/python-r4-r5-r6-encounter-converter/) and [C#](examples/on-the-fly/csharp-r4-r5-r6-encounter-converter/))
 - **[python-r4-us-core/](examples/python-r4-us-core/)** - Python/Pydantic models for FHIR R4 core + US Core profiles, with the default fhirpy async client
 - **[csharp/](examples/csharp/)** - C# class generation with namespace configuration
 - **[mustache/](examples/mustache/)** - Java generation with Mustache templates and post-generation hooks
