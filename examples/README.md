@@ -74,6 +74,12 @@ These examples pull packages from the FHIR registry and generate types on-the-fl
   - `extension-conversion.test.ts` - A `SampledData` extension converted on the way to R5, plus `@ts-expect-error` demos of what converting extensions does and does not fix
   - `generated-output.test.ts` - Snapshots the `status` and `class` bindings per release, since the generated tree is gitignored
 
+- **[on-the-fly/python-r4-r5-r6-encounter-converter/](on-the-fly/python-r4-r5-r6-encounter-converter/)** - The same R4 → R5 → R6 `Encounter` conversion on Pydantic models, checked by strict mypy and at runtime by Pydantic
+  - `generate.ts` - The same three releases, generated as one Python package per release
+  - `converter.py` - `encounter_r4_to_r5` with an exhaustive status `match`, and `encounter_r5_to_r6`, which revalidates the JSON as R6
+  - `extension.py` - Moves a datatype to its R5 class, converting `SampledData` extension values; other changed values fail validation
+  - `test_*.py` - The conversions, the R4 shapes R5 rejects (`type: ignore` + `pytest.raises`), and the bindings per release
+
 ## Running Examples
 
 Each example contains a `generate.ts` script that can be run with:
