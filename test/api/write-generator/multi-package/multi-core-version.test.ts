@@ -115,3 +115,39 @@ describe("Python models per release in one build", async () => {
         expect(lines).toMatchSnapshot();
     });
 });
+
+describe("C# types per release in one build", async () => {
+    const result = await new APIBuilder({ logger: mkSilentLogger() })
+        .fromPackage("hl7.fhir.r4.core#4.0.1")
+        .fromPackage("hl7.fhir.r5.core#5.0.0")
+        .fromPackage("hl7.fhir.r6.core#6.0.0-ballot2")
+        .typeSchema({ treeShake: Object.fromEntries(RELEASE_KEYS.map((key) => [key, { [PATIENT]: {} }])) })
+        .csharp({ inMemoryOnly: true, rootNamespace: "FhirTypes" })
+        .throwException()
+        .generate();
+    const files = Object.entries(result.filesGenerated.csharp ?? {}).sort(([a], [b]) => a.localeCompare(b));
+
+    it("every emitted file, by namespace", () => {
+        expect(
+            Object.fromEntries(
+                files.map(([path, src]) => [path, src.split("\n").filter((l) => l.startsWith("namespace "))]),
+            ),
+        ).toMatchSnapshot();
+    });
+
+    it("how many times each file declares Coding and ResourceDictionary", () => {
+        const declarations = (name: string) =>
+            Object.fromEntries(
+                files
+                    .map(
+                        ([path, src]) =>
+                            [path, src.match(new RegExp(`\\bclass ${name}\\b`, "g"))?.length ?? 0] as const,
+                    )
+                    .filter(([, count]) => count > 0),
+            );
+        expect({
+            Coding: declarations("Coding"),
+            ResourceDictionary: declarations("ResourceDictionary"),
+        }).toMatchSnapshot();
+    });
+});

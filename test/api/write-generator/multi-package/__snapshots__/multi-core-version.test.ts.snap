@@ -181,3 +181,73 @@ exports[`Python models per release in one build where Patient is imported and re
   ],
 }
 `;
+
+exports[`C# types per release in one build every emitted file, by namespace 1`] = `
+{
+  "generated/types/Helper.cs": [
+    "namespace CSharpSDK;",
+  ],
+  "generated/types/Hl7FhirR4Core/DomainResource.cs": [
+    "namespace FhirTypes.Hl7FhirR4Core;",
+  ],
+  "generated/types/Hl7FhirR4Core/Hl7FhirR4CoreEnums.cs": [
+    "namespace FhirTypes.Hl7FhirR4Core;",
+  ],
+  "generated/types/Hl7FhirR4Core/Patient.cs": [
+    "namespace FhirTypes.Hl7FhirR4Core;",
+  ],
+  "generated/types/Hl7FhirR4Core/Resource.cs": [
+    "namespace FhirTypes.Hl7FhirR4Core;",
+  ],
+  "generated/types/Hl7FhirR4Core/base.cs": [
+    "namespace FhirTypes.Hl7FhirR4Core;",
+  ],
+  "generated/types/Hl7FhirR5Core/DomainResource.cs": [
+    "namespace FhirTypes.Hl7FhirR5Core;",
+  ],
+  "generated/types/Hl7FhirR5Core/Hl7FhirR5CoreEnums.cs": [
+    "namespace FhirTypes.Hl7FhirR5Core;",
+  ],
+  "generated/types/Hl7FhirR5Core/Patient.cs": [
+    "namespace FhirTypes.Hl7FhirR5Core;",
+  ],
+  "generated/types/Hl7FhirR5Core/Resource.cs": [
+    "namespace FhirTypes.Hl7FhirR5Core;",
+  ],
+  "generated/types/Hl7FhirR5Core/base.cs": [
+    "namespace FhirTypes.Hl7FhirR5Core;",
+  ],
+  "generated/types/Hl7FhirR6Core/DomainResource.cs": [
+    "namespace FhirTypes.Hl7FhirR6Core;",
+  ],
+  "generated/types/Hl7FhirR6Core/Hl7FhirR6CoreEnums.cs": [
+    "namespace FhirTypes.Hl7FhirR6Core;",
+  ],
+  "generated/types/Hl7FhirR6Core/Patient.cs": [
+    "namespace FhirTypes.Hl7FhirR6Core;",
+  ],
+  "generated/types/Hl7FhirR6Core/Resource.cs": [
+    "namespace FhirTypes.Hl7FhirR6Core;",
+  ],
+  "generated/types/Hl7FhirR6Core/base.cs": [
+    "namespace FhirTypes.Hl7FhirR6Core;",
+  ],
+  "generated/types/ResourceDictionary.cs": [
+    "namespace FhirTypes;",
+  ],
+  "generated/types/Usings.cs": [],
+}
+`;
+
+exports[`C# types per release in one build how many times each file declares Coding and ResourceDictionary 1`] = `
+{
+  "Coding": {
+    "generated/types/Hl7FhirR4Core/base.cs": 1,
+    "generated/types/Hl7FhirR5Core/base.cs": 1,
+    "generated/types/Hl7FhirR6Core/base.cs": 1,
+  },
+  "ResourceDictionary": {
+    "generated/types/ResourceDictionary.cs": 1,
+  },
+}
+`;
