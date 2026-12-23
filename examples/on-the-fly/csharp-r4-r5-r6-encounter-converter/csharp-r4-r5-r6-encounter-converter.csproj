@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <IsTestProject>true</IsTestProject>
+        <!-- A switch that misses a named enum value (CS8509) fails the build: the status map is exhaustive. -->
+        <WarningsAsErrors>CS8509</WarningsAsErrors>
+        <!-- Values outside the named ones (CS8524) cannot come from JSON: the reader rejects unknown codes. -->
+        <NoWarn>CS8524</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.0" />
+        <PackageReference Include="NUnit" Version="4.4.0" />
+        <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+    </ItemGroup>
+
+</Project>

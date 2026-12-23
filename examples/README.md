@@ -80,6 +80,12 @@ These examples pull packages from the FHIR registry and generate types on-the-fl
   - `extension.py` - Moves a datatype to its R5 class, converting `SampledData` extension values; other changed values fail validation
   - `test_*.py` - The conversions, the R4 shapes R5 rejects (`type: ignore` + `pytest.raises`), and the bindings per release
 
+- **[on-the-fly/csharp-r4-r5-r6-encounter-converter/](on-the-fly/csharp-r4-r5-r6-encounter-converter/)** - The same R4 → R5 → R6 `Encounter` conversion on C# classes, one namespace per release
+  - `generate.ts` - The same three releases, generated as one C# namespace per release
+  - `Converter.cs` - `EncounterR4ToR5` with an exhaustive status `switch`, and `EncounterR5ToR6`, which rereads the JSON as R6
+  - `Releases.cs` - Moves a value to its R5 class through strict JSON, converting `SampledData` extension values; other changed values fail to read
+  - `*Tests.cs` - The conversions, the R4 shapes R5 rejects, and the bindings per release (NUnit)
+
 ## Running Examples
 
 Each example contains a `generate.ts` script that can be run with:
