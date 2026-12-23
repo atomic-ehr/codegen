@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class PlanDefinition : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "PlanDefinition";
     public PlanDefinitionAction[]? Action { get; set; }
     public string? ApprovalDate { get; set; }
     public ContactDetail[]? Author { get; set; }

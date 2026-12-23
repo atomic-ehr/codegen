@@ -381,6 +381,9 @@ exports[`Local Package Folder - Multi-Package Generation C# Generation should ge
 namespace Fhir.Types.ExampleFolderStructures;
 
 public class ExampleNotebook : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ExampleNotebook";
     public required ResourceReference Author { get; set; }
     public required string Content { get; set; }
     public required Identifier Identifier { get; set; }
@@ -448,6 +451,9 @@ exports[`Local Package Folder - Multi-Package Generation C# Generation should ge
 namespace Fhir.Types.Hl7FhirR4Core;
 
 public class Patient : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Patient";
     public bool? Active { get; set; }
     public Address[]? Address { get; set; }
     public string? BirthDate { get; set; }

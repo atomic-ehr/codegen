@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class MedicinalProductUndesirableEffect : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "MedicinalProductUndesirableEffect";
     public CodeableConcept? Classification { get; set; }
     public CodeableConcept? FrequencyOfOccurrence { get; set; }
     public Population[]? Population { get; set; }

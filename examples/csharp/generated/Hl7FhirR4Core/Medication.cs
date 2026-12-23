@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Medication : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Medication";
     public Ratio? Amount { get; set; }
     public MedicationBatch? Batch { get; set; }
     public CodeableConcept? Code { get; set; }

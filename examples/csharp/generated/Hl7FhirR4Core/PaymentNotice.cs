@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class PaymentNotice : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "PaymentNotice";
     public required Money Amount { get; set; }
     public required string Created { get; set; }
     public Identifier[]? Identifier { get; set; }

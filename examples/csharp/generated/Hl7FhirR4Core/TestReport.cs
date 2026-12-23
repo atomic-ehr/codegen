@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class TestReport : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "TestReport";
     public Identifier? Identifier { get; set; }
     public string? Issued { get; set; }
     public string? Name { get; set; }

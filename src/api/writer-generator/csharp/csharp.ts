@@ -7,6 +7,7 @@ import type { Field, Identifier, RegularField } from "@typeschema/types";
 import {
     type ChoiceFieldInstance,
     isChoiceDeclarationField,
+    isResourceTypeSchema,
     type NestedTypeSchema,
     type SpecializationTypeSchema,
 } from "@typeschema/types.ts";
@@ -144,12 +145,21 @@ export class CSharp extends Writer<CSharpGeneratorOptions> {
         const baseClass = formatBaseClass(schema);
 
         this.curlyBlock(["public", "class", className, baseClass], () => {
+            this.generateResourceType(schema);
             this.generateFields(schema, packageName);
             this.generateNestedTypes(schema, packageName);
             this.line();
             this.includeHelperMethods();
         });
         this.line();
+    }
+
+    /** A concrete resource writes its `resourceType`, first; reading ignores the getter-only property. */
+    private generateResourceType(schema: SpecializationTypeSchema | NestedTypeSchema): void {
+        if (!isResourceTypeSchema(schema) || schema.abstractResource) return;
+        this.line(`[JsonPropertyName("resourceType")]`);
+        this.line("[JsonPropertyOrder(-1)]");
+        this.lineSM(`public string ResourceType => "${schema.identifier.name}"`);
     }
 
     private generateFields(schema: SpecializationTypeSchema | NestedTypeSchema, packageName: string): void {

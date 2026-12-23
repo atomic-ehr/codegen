@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class SpecimenDefinition : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "SpecimenDefinition";
     public CodeableConcept[]? Collection { get; set; }
     public Identifier? Identifier { get; set; }
     public CodeableConcept[]? PatientPreparation { get; set; }

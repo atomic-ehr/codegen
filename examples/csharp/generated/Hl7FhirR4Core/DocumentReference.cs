@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class DocumentReference : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "DocumentReference";
     public ResourceReference? Authenticator { get; set; }
     public ResourceReference[]? Author { get; set; }
     public CodeableConcept[]? Category { get; set; }

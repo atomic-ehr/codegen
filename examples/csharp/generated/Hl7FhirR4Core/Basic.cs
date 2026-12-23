@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Basic : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Basic";
     public ResourceReference? Author { get; set; }
     public required CodeableConcept Code { get; set; }
     public string? Created { get; set; }

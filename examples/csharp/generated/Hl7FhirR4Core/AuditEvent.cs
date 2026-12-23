@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class AuditEvent : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "AuditEvent";
     public AuditEventActionEnum? Action { get; set; }
     public required AuditEventAgent[] Agent { get; set; }
     public AuditEventEntity[]? Entity { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class GuidanceResponse : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "GuidanceResponse";
     public DataRequirement[]? DataRequirement { get; set; }
     public ResourceReference? Encounter { get; set; }
     public ResourceReference[]? EvaluationMessage { get; set; }

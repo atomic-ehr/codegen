@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class VisionPrescription : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "VisionPrescription";
     public required string Created { get; set; }
     public required string DateWritten { get; set; }
     public ResourceReference? Encounter { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Patient : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Patient";
     public bool? Active { get; set; }
     public Address[]? Address { get; set; }
     public string? BirthDate { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class CareTeam : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "CareTeam";
     public CodeableConcept[]? Category { get; set; }
     public ResourceReference? Encounter { get; set; }
     public Identifier[]? Identifier { get; set; }

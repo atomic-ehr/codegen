@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class EventDefinition : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "EventDefinition";
     public string? ApprovalDate { get; set; }
     public ContactDetail[]? Author { get; set; }
     public ContactDetail[]? Contact { get; set; }

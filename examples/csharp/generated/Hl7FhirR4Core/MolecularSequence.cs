@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class MolecularSequence : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "MolecularSequence";
     public required int CoordinateSystem { get; set; }
     public ResourceReference? Device { get; set; }
     public Identifier[]? Identifier { get; set; }

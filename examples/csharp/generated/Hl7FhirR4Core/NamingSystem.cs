@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class NamingSystem : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "NamingSystem";
     public ContactDetail[]? Contact { get; set; }
     public required string Date { get; set; }
     public string? Description { get; set; }

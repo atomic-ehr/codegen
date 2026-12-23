@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Contract : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Contract";
     public string[]? Alias { get; set; }
     public Period? Applies { get; set; }
     public ResourceReference? Author { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class SubstancePolymer : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "SubstancePolymer";
     public CodeableConcept? Class { get; set; }
     public CodeableConcept[]? CopolymerConnectivity { get; set; }
     public CodeableConcept? Geometry { get; set; }

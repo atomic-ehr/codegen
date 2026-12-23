@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Consent : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Consent";
     public required CodeableConcept[] Category { get; set; }
     public string? DateTime { get; set; }
     public Identifier[]? Identifier { get; set; }

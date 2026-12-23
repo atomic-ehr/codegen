@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Communication : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Communication";
     public ResourceReference[]? About { get; set; }
     public ResourceReference[]? BasedOn { get; set; }
     public CodeableConcept[]? Category { get; set; }

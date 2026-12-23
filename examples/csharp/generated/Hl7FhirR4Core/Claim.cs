@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Claim : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Claim";
     public ClaimAccident? Accident { get; set; }
     public Period? BillablePeriod { get; set; }
     public ClaimCareTeam[]? CareTeam { get; set; }

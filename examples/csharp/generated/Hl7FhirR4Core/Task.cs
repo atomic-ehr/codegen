@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Task : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Task";
     public string? AuthoredOn { get; set; }
     public ResourceReference[]? BasedOn { get; set; }
     public CodeableConcept? BusinessStatus { get; set; }

@@ -187,6 +187,9 @@ exports[`CDA C# Generation should generate ClinicalDocument type (promoted logic
 namespace Fhir.Types.Hl7CdaUvCore;
 
 public class ClinicalDocument : ANY {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ClinicalDocument";
     public Authenticator[]? Authenticator { get; set; }
     public required Author[] Author { get; set; }
     public Authorization[]? Authorization { get; set; }

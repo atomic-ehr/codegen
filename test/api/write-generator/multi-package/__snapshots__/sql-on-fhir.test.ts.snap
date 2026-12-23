@@ -238,6 +238,9 @@ exports[`SQL-on-FHIR C# Generation should generate ViewDefinition type (promoted
 namespace Fhir.Types.OrgSqlOnFhirIg;
 
 public class ViewDefinition : CanonicalResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ViewDefinition";
     public ViewDefinitionConstant[]? Constant { get; set; }
     public ViewDefinitionFhirVersionBindingEnum[]? FhirVersion { get; set; }
     public string? Name { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class CompartmentDefinition : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "CompartmentDefinition";
     public required CompartmentTypeEnum Code { get; set; }
     public ContactDetail[]? Contact { get; set; }
     public string? Date { get; set; }

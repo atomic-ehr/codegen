@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Endpoint : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Endpoint";
     public required string Address { get; set; }
     public required Coding ConnectionType { get; set; }
     public ContactPoint[]? Contact { get; set; }

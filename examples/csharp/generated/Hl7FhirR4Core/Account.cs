@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Account : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Account";
     public AccountCoverage[]? Coverage { get; set; }
     public string? Description { get; set; }
     public AccountGuarantor[]? Guarantor { get; set; }

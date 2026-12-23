@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class DeviceMetric : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "DeviceMetric";
     public DeviceMetricCalibration[]? Calibration { get; set; }
     public required DeviceMetricCategoryEnum Category { get; set; }
     public DeviceMetricColorEnum? Color { get; set; }

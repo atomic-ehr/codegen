@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Measure : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Measure";
     public string? ApprovalDate { get; set; }
     public ContactDetail[]? Author { get; set; }
     public string? ClinicalRecommendationStatement { get; set; }

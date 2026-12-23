@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class MeasureReport : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "MeasureReport";
     public string? Date { get; set; }
     public ResourceReference[]? EvaluatedResource { get; set; }
     public MeasureReportGroup[]? Group { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class MedicinalProductManufactured : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "MedicinalProductManufactured";
     public ResourceReference[]? Ingredient { get; set; }
     public required CodeableConcept ManufacturedDoseForm { get; set; }
     public ResourceReference[]? Manufacturer { get; set; }

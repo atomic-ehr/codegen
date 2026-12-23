@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class ImplementationGuide : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ImplementationGuide";
     public ContactDetail[]? Contact { get; set; }
     public string? Copyright { get; set; }
     public string? Date { get; set; }

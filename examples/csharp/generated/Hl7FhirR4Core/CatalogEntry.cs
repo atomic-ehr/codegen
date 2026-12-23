@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class CatalogEntry : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "CatalogEntry";
     public CodeableConcept[]? AdditionalCharacteristic { get; set; }
     public CodeableConcept[]? AdditionalClassification { get; set; }
     public Identifier[]? AdditionalIdentifier { get; set; }

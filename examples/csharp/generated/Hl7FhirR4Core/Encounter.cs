@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Encounter : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Encounter";
     public ResourceReference[]? Account { get; set; }
     public ResourceReference[]? Appointment { get; set; }
     public ResourceReference[]? BasedOn { get; set; }

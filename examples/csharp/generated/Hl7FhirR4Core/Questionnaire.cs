@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Questionnaire : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Questionnaire";
     public string? ApprovalDate { get; set; }
     public Coding[]? Code { get; set; }
     public ContactDetail[]? Contact { get; set; }

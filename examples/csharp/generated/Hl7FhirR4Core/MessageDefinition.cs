@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class MessageDefinition : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "MessageDefinition";
     public MessageDefinitionAllowedResponse[]? AllowedResponse { get; set; }
     public string? Base { get; set; }
     public MessageSignificanceCategoryEnum? Category { get; set; }

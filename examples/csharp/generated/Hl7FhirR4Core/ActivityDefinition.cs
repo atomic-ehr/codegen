@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class ActivityDefinition : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ActivityDefinition";
     public string? ApprovalDate { get; set; }
     public ContactDetail[]? Author { get; set; }
     public CodeableConcept[]? BodySite { get; set; }

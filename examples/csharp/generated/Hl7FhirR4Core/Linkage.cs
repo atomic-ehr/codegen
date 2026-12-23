@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Linkage : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Linkage";
     public bool? Active { get; set; }
     public ResourceReference? Author { get; set; }
     public required LinkageItem[] Item { get; set; }

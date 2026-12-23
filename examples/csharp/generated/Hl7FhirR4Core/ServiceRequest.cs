@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class ServiceRequest : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ServiceRequest";
     public bool? AsNeededBoolean { get; set; }
     public CodeableConcept? AsNeededCodeableConcept { get; set; }
     public string? AuthoredOn { get; set; }

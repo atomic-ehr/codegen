@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class ImagingStudy : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ImagingStudy";
     public ResourceReference[]? BasedOn { get; set; }
     public string? Description { get; set; }
     public ResourceReference? Encounter { get; set; }

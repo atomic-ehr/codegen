@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class ValueSet : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ValueSet";
     public ValueSetCompose? Compose { get; set; }
     public ContactDetail[]? Contact { get; set; }
     public string? Copyright { get; set; }

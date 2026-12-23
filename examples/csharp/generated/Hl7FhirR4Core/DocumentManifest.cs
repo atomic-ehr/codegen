@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class DocumentManifest : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "DocumentManifest";
     public ResourceReference[]? Author { get; set; }
     public required ResourceReference[] Content { get; set; }
     public string? Created { get; set; }

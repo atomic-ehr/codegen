@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Parameters : Resource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Parameters";
     public ParametersParameter[]? Parameter { get; set; }
 
     public class ParametersParameter : BackboneElement {

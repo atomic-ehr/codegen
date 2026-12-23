@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class SupplyDelivery : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "SupplyDelivery";
     public ResourceReference[]? BasedOn { get; set; }
     public ResourceReference? Destination { get; set; }
     public Identifier[]? Identifier { get; set; }

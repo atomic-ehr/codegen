@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Provenance : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Provenance";
     public CodeableConcept? Activity { get; set; }
     public required ProvenanceAgent[] Agent { get; set; }
     public ProvenanceEntity[]? Entity { get; set; }

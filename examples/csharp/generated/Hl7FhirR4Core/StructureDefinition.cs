@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class StructureDefinition : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "StructureDefinition";
     public required bool Abstract { get; set; }
     public string? BaseDefinition { get; set; }
     public ContactDetail[]? Contact { get; set; }

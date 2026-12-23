@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class ImmunizationEvaluation : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ImmunizationEvaluation";
     public ResourceReference? Authority { get; set; }
     public string? Date { get; set; }
     public string? Description { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class ChargeItem : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ChargeItem";
     public ResourceReference[]? Account { get; set; }
     public CodeableConcept[]? Bodysite { get; set; }
     public required CodeableConcept Code { get; set; }

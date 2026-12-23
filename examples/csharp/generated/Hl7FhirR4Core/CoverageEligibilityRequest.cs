@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class CoverageEligibilityRequest : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "CoverageEligibilityRequest";
     public required string Created { get; set; }
     public ResourceReference? Enterer { get; set; }
     public ResourceReference? Facility { get; set; }

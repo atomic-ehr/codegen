@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class MedicationAdministration : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "MedicationAdministration";
     public CodeableConcept? Category { get; set; }
     public ResourceReference? Context { get; set; }
     public ResourceReference[]? Device { get; set; }

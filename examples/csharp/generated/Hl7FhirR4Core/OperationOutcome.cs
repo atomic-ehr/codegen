@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class OperationOutcome : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "OperationOutcome";
     public required OperationOutcomeIssue[] Issue { get; set; }
 
     public class OperationOutcomeIssue : BackboneElement {

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class EffectEvidenceSynthesis : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "EffectEvidenceSynthesis";
     public string? ApprovalDate { get; set; }
     public ContactDetail[]? Author { get; set; }
     public EffectEvidenceSynthesisCertainty[]? Certainty { get; set; }

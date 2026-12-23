@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class MedicinalProductAuthorization : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "MedicinalProductAuthorization";
     public CodeableConcept[]? Country { get; set; }
     public Period? DataExclusivityPeriod { get; set; }
     public string? DateOfFirstAuthorization { get; set; }

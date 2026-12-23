@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class SearchParameter : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "SearchParameter";
     public required string[] Base { get; set; }
     public string[]? Chain { get; set; }
     public required string Code { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class OperationDefinition : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "OperationDefinition";
     public bool? AffectsState { get; set; }
     public string? Base { get; set; }
     public required string Code { get; set; }
