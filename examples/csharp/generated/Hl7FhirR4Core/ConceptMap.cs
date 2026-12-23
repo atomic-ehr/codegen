@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class ConceptMap : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ConceptMap";
     public ContactDetail[]? Contact { get; set; }
     public string? Copyright { get; set; }
     public string? Date { get; set; }

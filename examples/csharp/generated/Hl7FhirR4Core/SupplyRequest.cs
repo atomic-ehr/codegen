@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class SupplyRequest : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "SupplyRequest";
     public string? AuthoredOn { get; set; }
     public CodeableConcept? Category { get; set; }
     public ResourceReference? DeliverFrom { get; set; }

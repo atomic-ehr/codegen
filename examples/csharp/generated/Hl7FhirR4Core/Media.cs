@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Media : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Media";
     public ResourceReference[]? BasedOn { get; set; }
     public CodeableConcept? BodySite { get; set; }
     public required Attachment Content { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class HealthcareService : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "HealthcareService";
     public bool? Active { get; set; }
     public bool? AppointmentRequired { get; set; }
     public string? AvailabilityExceptions { get; set; }

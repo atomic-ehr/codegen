@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class MedicinalProductInteraction : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "MedicinalProductInteraction";
     public string? Description { get; set; }
     public CodeableConcept? Effect { get; set; }
     public CodeableConcept? Incidence { get; set; }

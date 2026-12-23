@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class EvidenceVariable : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "EvidenceVariable";
     public string? ApprovalDate { get; set; }
     public ContactDetail[]? Author { get; set; }
     public required EvidenceVariableCharacteristic[] Characteristic { get; set; }

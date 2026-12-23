@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class DetectedIssue : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "DetectedIssue";
     public ResourceReference? Author { get; set; }
     public CodeableConcept? Code { get; set; }
     public string? Detail { get; set; }

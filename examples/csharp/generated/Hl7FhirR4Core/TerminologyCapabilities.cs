@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class TerminologyCapabilities : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "TerminologyCapabilities";
     public TerminologyCapabilitiesClosure? Closure { get; set; }
     public CodeSearchSupportEnum? CodeSearch { get; set; }
     public TerminologyCapabilitiesCodeSystem[]? CodeSystem { get; set; }

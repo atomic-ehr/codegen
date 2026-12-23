@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class PaymentReconciliation : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "PaymentReconciliation";
     public required string Created { get; set; }
     public PaymentReconciliationDetail[]? Detail { get; set; }
     public string? Disposition { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class SubstanceSpecification : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "SubstanceSpecification";
     public SubstanceSpecificationCode[]? Code { get; set; }
     public string? Comment { get; set; }
     public string? Description { get; set; }

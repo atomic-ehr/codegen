@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Appointment : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Appointment";
     public CodeableConcept? AppointmentType { get; set; }
     public ResourceReference[]? BasedOn { get; set; }
     public CodeableConcept? CancelationReason { get; set; }

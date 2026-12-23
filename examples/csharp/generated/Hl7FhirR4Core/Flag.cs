@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Flag : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Flag";
     public ResourceReference? Author { get; set; }
     public CodeableConcept[]? Category { get; set; }
     public required CodeableConcept Code { get; set; }

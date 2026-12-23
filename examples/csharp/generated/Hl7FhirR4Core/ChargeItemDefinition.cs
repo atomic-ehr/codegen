@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class ChargeItemDefinition : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ChargeItemDefinition";
     public ChargeItemDefinitionApplicability[]? Applicability { get; set; }
     public string? ApprovalDate { get; set; }
     public CodeableConcept? Code { get; set; }

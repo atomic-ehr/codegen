@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class InsurancePlan : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "InsurancePlan";
     public ResourceReference? AdministeredBy { get; set; }
     public string[]? Alias { get; set; }
     public InsurancePlanContact[]? Contact { get; set; }

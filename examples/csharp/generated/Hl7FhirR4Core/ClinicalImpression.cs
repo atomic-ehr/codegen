@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class ClinicalImpression : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ClinicalImpression";
     public ResourceReference? Assessor { get; set; }
     public CodeableConcept? Code { get; set; }
     public string? Date { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class RiskAssessment : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "RiskAssessment";
     public ResourceReference? BasedOn { get; set; }
     public ResourceReference[]? Basis { get; set; }
     public CodeableConcept? Code { get; set; }

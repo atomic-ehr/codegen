@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class ExplanationOfBenefit : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ExplanationOfBenefit";
     public ExplanationOfBenefitAccident? Accident { get; set; }
     public ExplanationOfBenefitAddItem[]? AddItem { get; set; }
     public ExplanationOfBenefitItemAdjudication[]? Adjudication { get; set; }

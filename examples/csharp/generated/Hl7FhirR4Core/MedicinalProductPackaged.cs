@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class MedicinalProductPackaged : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "MedicinalProductPackaged";
     public MedicinalProductPackagedBatchIdentifier[]? BatchIdentifier { get; set; }
     public string? Description { get; set; }
     public Identifier[]? Identifier { get; set; }

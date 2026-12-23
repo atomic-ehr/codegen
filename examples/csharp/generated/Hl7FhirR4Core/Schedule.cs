@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Schedule : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Schedule";
     public bool? Active { get; set; }
     public required ResourceReference[] Actor { get; set; }
     public string? Comment { get; set; }

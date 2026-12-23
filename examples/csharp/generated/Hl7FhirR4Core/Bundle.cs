@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Bundle : Resource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Bundle";
     public BundleEntry[]? Entry { get; set; }
     public Identifier? Identifier { get; set; }
     public BundleLink[]? Link { get; set; }

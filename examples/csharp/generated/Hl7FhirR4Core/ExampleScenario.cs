@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class ExampleScenario : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ExampleScenario";
     public ExampleScenarioActor[]? Actor { get; set; }
     public ContactDetail[]? Contact { get; set; }
     public string? Copyright { get; set; }

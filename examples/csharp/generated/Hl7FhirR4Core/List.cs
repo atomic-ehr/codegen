@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class List : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "List";
     public CodeableConcept? Code { get; set; }
     public string? Date { get; set; }
     public CodeableConcept? EmptyReason { get; set; }

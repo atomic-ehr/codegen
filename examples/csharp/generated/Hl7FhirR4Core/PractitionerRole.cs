@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class PractitionerRole : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "PractitionerRole";
     public bool? Active { get; set; }
     public string? AvailabilityExceptions { get; set; }
     public PractitionerRoleAvailableTime[]? AvailableTime { get; set; }

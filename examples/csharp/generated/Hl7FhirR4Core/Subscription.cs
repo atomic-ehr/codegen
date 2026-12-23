@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Subscription : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Subscription";
     public required SubscriptionChannel Channel { get; set; }
     public ContactPoint[]? Contact { get; set; }
     public required string Criteria { get; set; }

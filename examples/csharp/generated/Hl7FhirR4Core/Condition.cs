@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Condition : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Condition";
     public Age? AbatementAge { get; set; }
     public string? AbatementDateTime { get; set; }
     public Period? AbatementPeriod { get; set; }

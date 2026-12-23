@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Invoice : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Invoice";
     public ResourceReference? Account { get; set; }
     public string? CancelledReason { get; set; }
     public string? Date { get; set; }

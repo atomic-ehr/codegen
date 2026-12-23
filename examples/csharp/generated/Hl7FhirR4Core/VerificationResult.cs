@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class VerificationResult : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "VerificationResult";
     public VerificationResultAttestation? Attestation { get; set; }
     public CodeableConcept? FailureAction { get; set; }
     public Timing? Frequency { get; set; }

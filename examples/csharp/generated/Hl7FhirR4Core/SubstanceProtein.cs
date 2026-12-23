@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class SubstanceProtein : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "SubstanceProtein";
     public string[]? DisulfideLinkage { get; set; }
     public int? NumberOfSubunits { get; set; }
     public CodeableConcept? SequenceType { get; set; }

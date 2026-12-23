@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Observation : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Observation";
     public ResourceReference[]? BasedOn { get; set; }
     public CodeableConcept? BodySite { get; set; }
     public CodeableConcept[]? Category { get; set; }

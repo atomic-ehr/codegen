@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Substance : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Substance";
     public CodeableConcept[]? Category { get; set; }
     public required CodeableConcept Code { get; set; }
     public string? Description { get; set; }

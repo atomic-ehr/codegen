@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Procedure : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Procedure";
     public ResourceReference? Asserter { get; set; }
     public ResourceReference[]? BasedOn { get; set; }
     public CodeableConcept[]? BodySite { get; set; }

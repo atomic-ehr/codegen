@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class AppointmentResponse : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "AppointmentResponse";
     public ResourceReference? Actor { get; set; }
     public required ResourceReference Appointment { get; set; }
     public string? Comment { get; set; }

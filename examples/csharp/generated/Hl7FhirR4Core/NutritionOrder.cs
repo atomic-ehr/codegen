@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class NutritionOrder : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "NutritionOrder";
     public ResourceReference[]? AllergyIntolerance { get; set; }
     public required string DateTime { get; set; }
     public ResourceReference? Encounter { get; set; }

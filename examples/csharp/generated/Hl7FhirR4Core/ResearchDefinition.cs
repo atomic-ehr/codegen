@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class ResearchDefinition : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ResearchDefinition";
     public string? ApprovalDate { get; set; }
     public ContactDetail[]? Author { get; set; }
     public string[]? Comment { get; set; }

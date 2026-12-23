@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class SubstanceNucleicAcid : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "SubstanceNucleicAcid";
     public string? AreaOfHybridisation { get; set; }
     public int? NumberOfSubunits { get; set; }
     public CodeableConcept? OligoNucleotideType { get; set; }

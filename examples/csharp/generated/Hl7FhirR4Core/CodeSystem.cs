@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class CodeSystem : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "CodeSystem";
     public bool? CaseSensitive { get; set; }
     public bool? Compositional { get; set; }
     public CodeSystemConcept[]? Concept { get; set; }

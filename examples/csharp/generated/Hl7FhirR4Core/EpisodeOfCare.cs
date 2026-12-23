@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class EpisodeOfCare : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "EpisodeOfCare";
     public ResourceReference[]? Account { get; set; }
     public ResourceReference? CareManager { get; set; }
     public EpisodeOfCareDiagnosis[]? Diagnosis { get; set; }

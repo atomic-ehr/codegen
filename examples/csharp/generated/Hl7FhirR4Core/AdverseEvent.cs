@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class AdverseEvent : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "AdverseEvent";
     public required AdverseEventActualityEnum Actuality { get; set; }
     public CodeableConcept[]? Category { get; set; }
     public ResourceReference[]? Contributor { get; set; }

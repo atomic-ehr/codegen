@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Location : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Location";
     public Address? Address { get; set; }
     public string[]? Alias { get; set; }
     public string? AvailabilityExceptions { get; set; }

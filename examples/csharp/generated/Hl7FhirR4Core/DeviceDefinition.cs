@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class DeviceDefinition : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "DeviceDefinition";
     public DeviceDefinitionCapability[]? Capability { get; set; }
     public ContactPoint[]? Contact { get; set; }
     public DeviceDefinitionDeviceName[]? DeviceName { get; set; }

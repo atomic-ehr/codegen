@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class DeviceUseStatement : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "DeviceUseStatement";
     public ResourceReference[]? BasedOn { get; set; }
     public CodeableConcept? BodySite { get; set; }
     public ResourceReference[]? DerivedFrom { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Group : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Group";
     public bool? Active { get; set; }
     public required bool Actual { get; set; }
     public GroupCharacteristic[]? Characteristic { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class EnrollmentRequest : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "EnrollmentRequest";
     public ResourceReference? Candidate { get; set; }
     public ResourceReference? Coverage { get; set; }
     public string? Created { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class RequestGroup : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "RequestGroup";
     public RequestGroupAction[]? Action { get; set; }
     public ResourceReference? Author { get; set; }
     public string? AuthoredOn { get; set; }

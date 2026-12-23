@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class FamilyMemberHistory : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "FamilyMemberHistory";
     public Age? AgeAge { get; set; }
     public Range? AgeRange { get; set; }
     public string? AgeString { get; set; }

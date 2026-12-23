@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Slot : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Slot";
     public CodeableConcept? AppointmentType { get; set; }
     public string? Comment { get; set; }
     public required string End { get; set; }

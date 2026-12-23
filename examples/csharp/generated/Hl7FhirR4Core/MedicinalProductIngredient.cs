@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class MedicinalProductIngredient : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "MedicinalProductIngredient";
     public bool? AllergenicIndicator { get; set; }
     public Identifier? Identifier { get; set; }
     public ResourceReference[]? Manufacturer { get; set; }

@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class AllergyIntolerance : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "AllergyIntolerance";
     public ResourceReference? Asserter { get; set; }
     public AllergyIntoleranceCategoryEnum[]? Category { get; set; }
     public AllergyIntoleranceClinicalStatusEnum? ClinicalStatus { get; set; }

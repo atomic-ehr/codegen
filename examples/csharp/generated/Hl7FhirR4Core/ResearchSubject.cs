@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class ResearchSubject : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "ResearchSubject";
     public string? ActualArm { get; set; }
     public string? AssignedArm { get; set; }
     public ResourceReference? Consent { get; set; }

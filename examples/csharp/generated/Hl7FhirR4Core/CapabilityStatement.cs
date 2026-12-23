@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class CapabilityStatement : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "CapabilityStatement";
     public ContactDetail[]? Contact { get; set; }
     public string? Copyright { get; set; }
     public required string Date { get; set; }

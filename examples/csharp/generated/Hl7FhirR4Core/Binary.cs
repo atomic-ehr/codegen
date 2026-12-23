@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Binary : Resource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Binary";
     public required string ContentType { get; set; }
     public string? Data { get; set; }
     public ResourceReference? SecurityContext { get; set; }

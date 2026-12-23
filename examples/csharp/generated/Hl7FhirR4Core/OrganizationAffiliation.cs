@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class OrganizationAffiliation : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "OrganizationAffiliation";
     public bool? Active { get; set; }
     public CodeableConcept[]? Code { get; set; }
     public ResourceReference[]? Endpoint { get; set; }

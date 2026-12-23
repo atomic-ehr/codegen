@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class Organization : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "Organization";
     public bool? Active { get; set; }
     public Address[]? Address { get; set; }
     public string[]? Alias { get; set; }

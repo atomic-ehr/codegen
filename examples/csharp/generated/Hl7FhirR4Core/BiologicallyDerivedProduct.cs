@@ -6,6 +6,9 @@
 namespace FhirTypes.Hl7FhirR4Core;
 
 public class BiologicallyDerivedProduct : DomainResource {
+    [JsonPropertyName("resourceType")]
+    [JsonPropertyOrder(-1)]
+    public string ResourceType => "BiologicallyDerivedProduct";
     public BiologicallyDerivedProductCollection? Collection { get; set; }
     public Identifier[]? Identifier { get; set; }
     public BiologicallyDerivedProductManipulation? Manipulation { get; set; }
