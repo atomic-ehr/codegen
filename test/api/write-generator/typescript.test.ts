@@ -32,6 +32,14 @@ describe("TypeScript Writer Generator", async () => {
         expect(Object.keys(files).length).toEqual(608);
     });
 
+    it("exports a resource from the package index when a profile has the same name", () => {
+        const index = files["generated/types/hl7-fhir-r4-core/index.ts"];
+        expect(files["generated/types/hl7-fhir-r4-core/profiles/Extension_FamilyMemberHistory.ts"]).toBeDefined();
+        expect(index).toContain(
+            'export type { FamilyMemberHistory, FamilyMemberHistoryCondition } from "./FamilyMemberHistory";',
+        );
+        expect(index).toContain('export { isFamilyMemberHistory } from "./FamilyMemberHistory";');
+    });
     it("generates Patient resource in inMemoryOnly mode with snapshot", async () => {
         expect(files["generated/types/hl7-fhir-r4-core/Patient.ts"]).toMatchSnapshot();
     });
