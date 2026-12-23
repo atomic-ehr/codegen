@@ -62,7 +62,7 @@ A powerful, extensible code generation toolkit for FHIR ([Fast Healthcare Intero
 | Primitive Extensions              | yes        | opt-in  | no   | no       |
 | Profiles                          | yes        | yes     | no   | no       |
 | Profile Validation                | yes        | yes     | no   | no       |
-| Multiple core packages (R4/R5/R6) | yes        | yes     | no   | no       |
+| Multiple core packages (R4/R5/R6) | yes        | yes     | yes  | no       |
 
 ## Guides
 
