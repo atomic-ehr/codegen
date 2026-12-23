@@ -62,7 +62,7 @@ describe("TypeSchema: Nested types", async () => {
                         required: false,
                     },
                 },
-                dependencies: [{ name: "code" }, { name: "string" }, { uri: "uri::A" }],
+                dependencies: [{ name: "code" }, { name: "string" }, { url: "uri::A" }],
             },
         ]);
     });
