@@ -2,9 +2,12 @@
 # GitHub: https://github.com/atomic-ehr/codegen
 # Any manual changes made to this file may be overwritten.
 
-from .profiles import CollidingObservationProfile, ExhaustingObservationProfile
+from .profiles import (
+    CollidingObservationProfile, ExhaustingObservationProfile, PunctuationObservationProfile
+)
 
 __all__ = [
     'CollidingObservationProfile',
     'ExhaustingObservationProfile',
+    'PunctuationObservationProfile',
 ]

@@ -247,13 +247,15 @@ export const tsProfileModuleFileName = (tsIndex: TypeSchemaIndex, schema: Snapsh
 export const tsProfileClassName = (tsIndex: TypeSchemaIndex, schema: SnapshotProfileTypeSchema): string =>
     tsProfileName(tsIndex, schema).className;
 
-export const tsSliceFlatTypeName = (profileName: string, fieldName: string, sliceName: string): string => {
-    return `${uppercaseFirstLetter(profileName)}_${uppercaseFirstLetter(normalizeTsName(fieldName))}_${uppercaseFirstLetter(normalizeTsName(sliceName))}SliceFlat`;
-};
+/** The part of the slice type names that identifies the slice within its profile. */
+export const tsSliceTypeBaseName = (fieldName: string, sliceName: string): string =>
+    `${uppercaseFirstLetter(normalizeTsName(fieldName))}_${uppercaseFirstLetter(normalizeTsName(sliceName))}`;
 
-export const tsSliceFlatAllTypeName = (profileName: string, fieldName: string, sliceName: string): string => {
-    return `${uppercaseFirstLetter(profileName)}_${uppercaseFirstLetter(normalizeTsName(fieldName))}_${uppercaseFirstLetter(normalizeTsName(sliceName))}SliceFlatAll`;
-};
+export const tsSliceFlatTypeName = (profileName: string, typeBaseName: string): string =>
+    `${uppercaseFirstLetter(profileName)}_${typeBaseName}SliceFlat`;
+
+export const tsSliceFlatAllTypeName = (profileName: string, typeBaseName: string): string =>
+    `${tsSliceFlatTypeName(profileName, typeBaseName)}All`;
 
 export const tsExtensionFlatTypeName = (profileName: string, extensionName: string): string => {
     return `${uppercaseFirstLetter(profileName)}_${uppercaseFirstLetter(normalizeTsName(extensionName))}Flat`;

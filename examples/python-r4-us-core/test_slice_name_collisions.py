@@ -31,6 +31,9 @@ from fhir_types.example_synthetic_collisions.profiles.observation_colliding_obse
 from fhir_types.example_synthetic_collisions.profiles.observation_exhausting_observation import (
     ExhaustingObservationProfile,
 )
+from fhir_types.example_synthetic_collisions.profiles.observation_punctuation_observation import (
+    PunctuationObservationProfile,
+)
 
 
 def _components(resource: Any) -> list[tuple[str, str]]:
@@ -113,3 +116,23 @@ def test_four_colliding_slices_read_back_their_own_values() -> None:
     assert profile.get_component_allele_database() == {"valueString": "value-c1"}
     assert profile.get_component_allele_database_slice() == {"valueString": "value-c2"}
     assert profile.get_allele_database_2() == {"valueString": "value-c3"}
+
+
+# --- three slices whose names differ only in punctuation -----------------------
+
+
+def test_slices_named_apart_by_punctuation_write_and_read_their_own_component() -> None:
+    profile = PunctuationObservationProfile.create(status="final", code=CodeableConcept(text="probe"))
+
+    profile.set_component_a_b_slice({"valueString": "value-dash"})
+    profile.set_a_b({"valueString": "value-dot"})
+    profile.set_component_a_b({"valueString": "value-underscore"})
+
+    assert sorted(_components(profile.to_resource())) == [
+        ("dash", "value-dash"),
+        ("dot", "value-dot"),
+        ("underscore", "value-underscore"),
+    ]
+    assert profile.get_component_a_b_slice() == {"valueString": "value-dash"}
+    assert profile.get_a_b() == {"valueString": "value-dot"}
+    assert profile.get_component_a_b() == {"valueString": "value-underscore"}

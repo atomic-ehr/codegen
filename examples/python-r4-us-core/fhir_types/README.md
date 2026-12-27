@@ -33,6 +33,7 @@
 
 - `http://example.org/fhir/python/StructureDefinition/colliding-observation`
 - `http://example.org/fhir/python/StructureDefinition/exhausting-observation`
+- `http://example.org/fhir/python/StructureDefinition/punctuation-observation`
 
 ## Package: `example.synthetic.types`
 

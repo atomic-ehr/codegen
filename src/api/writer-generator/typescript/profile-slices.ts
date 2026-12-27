@@ -18,6 +18,7 @@ import {
     tsSliceFlatAllTypeName,
     tsSliceFlatTypeName,
     tsSliceStaticName,
+    tsSliceTypeBaseName,
 } from "./name";
 import { tsGet, tsTypeFromIdentifier } from "./utils";
 import type { TypeScript } from "./writer";
@@ -30,7 +31,49 @@ export const sliceAccessorBaseName = (
 ): string => {
     const reserved = new Set([...fieldNames.map((name) => uppercaseFirstLetter(name)), ...reservedNames]);
     if (!reserved.has(recommended)) return recommended;
-    return candidates.find((candidate) => !reserved.has(candidate)) ?? recommended;
+    const free = candidates.find((candidate) => !reserved.has(candidate));
+    if (free) return free;
+    let suffix = 2;
+    while (reserved.has(`${recommended}_${suffix}`)) suffix += 1;
+    return `${recommended}_${suffix}`;
+};
+
+type SliceNameRequest = { key: string; preferred: string; candidates: readonly string[] };
+
+const sliceKey = (fieldName: string, sliceName: string): string => `${fieldName}:${sliceName}`;
+
+/**
+ * Give every slice of a profile its own name, keyed by `sliceKey`. A preferred name that only one
+ * slice asks for is kept; the remaining slices choose in key order, so the result does not depend
+ * on the order in which the slices are declared.
+ */
+const resolveSliceNames = (
+    requests: SliceNameRequest[],
+    fieldNames: readonly string[] = [],
+    reservedNames: readonly string[] = [],
+): Record<string, string> => {
+    // Slice names may hold characters such as "/" that no earlier normalization replaces.
+    const toIdentifier = (name: string) => name.replace(/[^\p{ID_Continue}$]/gu, "_");
+    const sorted = requests
+        .map(({ key, preferred, candidates }) => ({
+            key,
+            preferred: toIdentifier(preferred),
+            candidates: candidates.map(toIdentifier),
+        }))
+        .sort((left, right) => (left.key < right.key ? -1 : 1));
+    const preferredNames = sorted.map(({ preferred }) => preferred);
+    const isShared = (name: string) => preferredNames.indexOf(name) !== preferredNames.lastIndexOf(name);
+    const reserved = new Set([...fieldNames.map(uppercaseFirstLetter), ...reservedNames]);
+    const kept = sorted.filter(({ preferred }) => !isShared(preferred) && !reserved.has(preferred));
+    const contested = sorted.filter((request) => !kept.includes(request));
+
+    const names: Record<string, string> = {};
+    for (const { key, preferred, candidates } of [...kept, ...contested]) {
+        const name = sliceAccessorBaseName(candidates, preferred, [], reserved);
+        reserved.add(name);
+        names[key] = name;
+    }
+    return names;
 };
 
 /** Collect choice declaration field names from a base type schema */
@@ -119,6 +162,10 @@ export type SliceDef = {
     sliceName: string;
     /** Collision-free base name from nameCandidates.recommended (e.g. "VSCat", "SystolicBP") */
     baseName: string;
+    /** Collision-free name of the static field that holds the slice's match */
+    staticName: string;
+    /** Collision-free part of the slice's type names, see `tsSliceTypeBaseName` */
+    typeBaseName: string;
     match: Record<string, unknown>;
     /** Required fields, already filtered (match keys and polymorphic base names removed) */
     required: string[];
@@ -131,9 +178,13 @@ export type SliceDef = {
     max: number;
 };
 
-export const collectSliceDefs = (tsIndex: TypeSchemaIndex, snapshot: SnapshotProfileTypeSchema): SliceDef[] => {
-    const reservedBaseNames = new Set<string>();
-    return Object.entries(snapshot.slicing ?? {}).flatMap(([fieldName, fieldSlicing]) => {
+/** `accessorNames` are the base names of the field accessors the class declares besides its slices. */
+export const collectSliceDefs = (
+    tsIndex: TypeSchemaIndex,
+    snapshot: SnapshotProfileTypeSchema,
+    accessorNames: readonly string[],
+): SliceDef[] => {
+    const sliceDefs = Object.entries(snapshot.slicing ?? {}).flatMap(([fieldName, fieldSlicing]) => {
         const field = snapshot.fields[fieldName];
         if (!isNotChoiceDeclarationField(field) || !fieldSlicing.slices || !field.type) return [];
         const baseType = tsTypeFromIdentifier(field.type);
@@ -152,19 +203,12 @@ export const collectSliceDefs = (tsIndex: TypeSchemaIndex, snapshot: SnapshotPro
                 const constrainedChoice = cc && !isPrimitiveIdentifier(cc.variantType) ? cc : undefined;
                 const resourceType = isTypeDisc ? extractResourceTypeFromMatch(slice.match ?? {}) : undefined;
                 const typedBaseType = resourceType ? `${baseType}<${resourceType}>` : baseType;
-                const baseName = sliceAccessorBaseName(
-                    slice.nameCandidates.candidates,
-                    slice.nameCandidates.recommended,
-                    Object.keys(snapshot.fields),
-                    reservedBaseNames,
-                );
-                reservedBaseNames.add(baseName);
                 return {
                     fieldName,
                     baseType,
                     typedBaseType,
                     sliceName,
-                    baseName,
+                    nameCandidates: slice.nameCandidates,
                     match: slice.match ?? {},
                     required,
                     excluded: slice.excluded ?? [],
@@ -175,6 +219,42 @@ export const collectSliceDefs = (tsIndex: TypeSchemaIndex, snapshot: SnapshotPro
                 };
             });
     });
+
+    const extensionNames = (snapshot.extensions ?? [])
+        .filter((ext) => ext.url)
+        .map((ext) => ext.nameCandidates.recommended);
+    const baseNames = resolveSliceNames(
+        sliceDefs.map(({ fieldName, sliceName, nameCandidates }) => ({
+            key: sliceKey(fieldName, sliceName),
+            preferred: nameCandidates.recommended,
+            candidates: nameCandidates.candidates,
+        })),
+        Object.keys(snapshot.fields),
+        [...accessorNames, ...extensionNames],
+    );
+    const named = sliceDefs.map(({ nameCandidates: _, ...sliceDef }) => {
+        const key = sliceKey(sliceDef.fieldName, sliceDef.sliceName);
+        return { ...sliceDef, key, baseName: baseNames[key] as string };
+    });
+    const staticNames = resolveSliceNames(
+        named.map(({ key, sliceName, baseName }) => ({
+            key,
+            preferred: tsSliceStaticName(sliceName),
+            candidates: [baseName],
+        })),
+    );
+    const typeBaseNames = resolveSliceNames(
+        named.map(({ key, fieldName, sliceName, baseName }) => ({
+            key,
+            preferred: tsSliceTypeBaseName(fieldName, sliceName),
+            candidates: [tsSliceTypeBaseName(fieldName, baseName)],
+        })),
+    );
+    return named.map(({ key, ...sliceDef }) => ({
+        ...sliceDef,
+        staticName: `${staticNames[key]}SliceMatch`,
+        typeBaseName: typeBaseNames[key] as string,
+    }));
 };
 
 export const generateSliceSetters = (
@@ -188,8 +268,8 @@ export const generateSliceSetters = (
     for (const sliceDef of sliceDefs) {
         const baseName = sliceDef.baseName;
         const methodName = `set${baseName}`;
-        const inputTypeName = tsSliceFlatTypeName(tsProfileName, sliceDef.fieldName, sliceDef.sliceName);
-        const matchRef = `${profileClassName}.${tsSliceStaticName(sliceDef.sliceName)}SliceMatch`;
+        const inputTypeName = tsSliceFlatTypeName(tsProfileName, sliceDef.typeBaseName);
+        const matchRef = `${profileClassName}.${sliceDef.staticName}`;
         const tsField = tsFieldName(sliceDef.fieldName);
         const fieldAccess = tsGet("this.resource", tsField);
         const baseType = sliceDef.typedBaseType;
@@ -262,8 +342,8 @@ export const generateSliceGetters = (
     for (const sliceDef of sliceDefs) {
         const baseName = sliceDef.baseName;
         const getMethodName = `get${baseName}`;
-        const flatTypeName = tsSliceFlatAllTypeName(tsProfileName, sliceDef.fieldName, sliceDef.sliceName);
-        const matchRef = `${profileClassName}.${tsSliceStaticName(sliceDef.sliceName)}SliceMatch`;
+        const flatTypeName = tsSliceFlatAllTypeName(tsProfileName, sliceDef.typeBaseName);
+        const matchRef = `${profileClassName}.${sliceDef.staticName}`;
         const matchKeys = JSON.stringify(Object.keys(sliceDef.match));
         const tsField = tsFieldName(sliceDef.fieldName);
         const fieldAccess = tsGet("this.resource", tsField);

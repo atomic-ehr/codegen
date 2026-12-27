@@ -77,6 +77,8 @@ const builder = new APIBuilder({ logger })
                 "http://example.org/fhir/python/StructureDefinition/colliding-observation": {},
                 // Four of them, more than the name candidates can tell apart.
                 "http://example.org/fhir/python/StructureDefinition/exhausting-observation": {},
+                // Three whose names differ only in punctuation.
+                "http://example.org/fhir/python/StructureDefinition/punctuation-observation": {},
             },
             "example.synthetic.types": {
                 // A complex type with no base, so its model has no inherited root.
